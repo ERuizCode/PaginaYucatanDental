@@ -22,8 +22,9 @@ class Contact extends BaseController
         }
 
         $rules = [
-            'first_name' => ['label' => 'First Name', 'rules' => 'required|max_length[60]'],
-            'last_name'  => ['label' => 'Last Name', 'rules' => 'required|max_length[60]'],
+            // Sin saltos de línea: el nombre va en el asunto del correo (evita inyección de cabeceras).
+            'first_name' => ['label' => 'First Name', 'rules' => 'required|max_length[60]|regex_match[/^[^\r\n]+$/]'],
+            'last_name'  => ['label' => 'Last Name', 'rules' => 'required|max_length[60]|regex_match[/^[^\r\n]+$/]'],
             'email'      => ['label' => 'E-mail Address', 'rules' => 'required|valid_email|max_length[120]'],
             'phone'      => ['label' => 'Phone Number', 'rules' => 'permit_empty|max_length[30]|regex_match[/^[0-9+()\-\s.]+$/]'],
             'message'    => ['label' => 'Message', 'rules' => 'required|min_length[10]|max_length[3000]'],
@@ -44,35 +45,37 @@ class Contact extends BaseController
     }
 
     /**
-     * Envía la solicitud al correo del consultorio.
-     * Si aún no hay servidor SMTP configurado (app/Config/Email.php o .env), solo la registra en writable/logs.
+     * Envía la solicitud al correo del consultorio usando el SMTP configurado en .env
+     * (en desarrollo, Mailpit de Laragon; en producción, el SMTP del hosting).
+     *
+     * Los datos del paciente nunca se escriben en los logs.
      */
     private function sendEmail(array $data): bool
     {
-        $clinic = config('Clinic');
-        $body   = sprintf(
-            "New appointment request\n\nName: %s %s\nE-mail: %s\nPhone: %s\n\nMessage:\n%s\n",
-            $data['first_name'],
-            $data['last_name'],
+        if (config('Email')->SMTPHost === '') {
+            log_message('error', 'Contact form: SMTP is not configured, the request could not be delivered.');
+
+            return false;
+        }
+
+        $name = $data['first_name'] . ' ' . $data['last_name'];
+        $body = sprintf(
+            "New appointment request from the website\n\nName: %s\nE-mail: %s\nPhone: %s\n\nMessage:\n%s\n",
+            $name,
             $data['email'],
             $data['phone'] ?: '-',
             $data['message'],
         );
 
-        if (config('Email')->SMTPHost === '') {
-            log_message('info', "Contact form (SMTP not configured):\n{body}", ['body' => $body]);
-
-            return true;
-        }
-
         $email = service('email');
-        $email->setTo($clinic->email);
-        $email->setReplyTo($data['email'], $data['first_name'] . ' ' . $data['last_name']);
-        $email->setSubject('Appointment request - ' . $data['first_name'] . ' ' . $data['last_name']);
+        $email->setTo(config('Clinic')->email);
+        $email->setReplyTo($data['email'], $name);
+        $email->setSubject('Appointment request - ' . $name);
         $email->setMessage($body);
 
         if (! $email->send(false)) {
-            log_message('error', 'Contact form email failed: ' . $email->printDebugger(['headers']));
+            // Solo el diálogo con el servidor SMTP, sin cabeceras ni cuerpo (contienen datos del paciente).
+            log_message('error', 'Contact form email failed: {debug}', ['debug' => $email->printDebugger([])]);
 
             return false;
         }
