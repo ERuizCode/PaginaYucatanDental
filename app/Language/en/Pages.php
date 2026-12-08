@@ -11,7 +11,7 @@ return [
         'heroLead' => 'Aesthetic and prosthetic dentistry, implants and orthodontics with certified specialists. Personal attention in English and Spanish.',
         'heroCall' => 'Or call us at',
         't1Title' => '18+ years of experience',
-        't1Text' => 'Over 18 years caring for smiles in Mérida, with specialists trained at UADY.',
+        't1Text' => 'Over 18 years caring for smiles in Mérida, with specialists who graduated from the Autonomous University of Yucatán (UADY).',
         't2Title' => 'Certified specialists',
         't2Text' => 'Prosthodontics, orthodontics and oral rehabilitation in one office.',
         't3Title' => 'Attention in English',
