@@ -67,6 +67,13 @@ return [
         'sendError'    => 'No pudimos enviar su solicitud en este momento. Por favor, escríbanos directamente por correo.',
         'tooMany'      => 'Ha enviado varias solicitudes en poco tiempo. Espere unos minutos e inténtelo de nuevo.',
         'consentError' => 'Debe aceptar el Aviso de Privacidad para enviar su solicitud.',
+        // Ventanas emergentes (SweetAlert2)
+        'successTitle' => '¡Solicitud enviada!',
+        'errorTitle'   => 'No se pudo enviar',
+        'checkTitle'   => 'Faltan algunos datos',
+        'sendingTitle' => 'Enviando su solicitud…',
+        'sendingText'  => 'Esto tomará solo unos segundos.',
+        'ok'           => 'Entendido',
     ],
     'notFound' => [
         'title' => 'Página no encontrada',

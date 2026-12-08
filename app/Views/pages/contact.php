@@ -17,6 +17,13 @@ $error   = static fn (string $f): string => isset($errors[$f]) ? '<small class="
 <?= $this->section('title') ?><?= lang('Pages.contact.title') ?><?= $this->endSection() ?>
 <?= $this->section('description') ?><?= lang('Pages.contact.description') ?><?= $this->endSection() ?>
 
+<?= $this->section('head') ?>
+    <!-- SweetAlert2 (MIT), guardado en el proyecto: solo se carga en esta página. -->
+    <link rel="stylesheet" href="<?= asset('assets/vendor/sweetalert2/sweetalert2.min.css') ?>">
+    <script src="<?= asset('assets/vendor/sweetalert2/sweetalert2.min.js') ?>" defer></script>
+    <script src="<?= asset('assets/js/contact.js') ?>" defer></script>
+<?= $this->endSection() ?>
+
 <?= $this->section('content') ?>
 
 <section class="section">
@@ -30,17 +37,22 @@ $error   = static fn (string $f): string => isset($errors[$f]) ? '<small class="
                 <p><?= esc(lang('Pages.contact.text')) ?></p>
             </header>
 
+            <?php
+            // Avisos del resultado. Con JavaScript, contact.js los muestra en una ventana (SweetAlert2);
+            // sin JavaScript se ven aquí como siempre.
+            $swal = static fn (string $icon, string $title): string => ' data-swal="' . $icon . '" data-swal-title="' . esc($title, 'attr') . '" data-swal-button="' . esc(lang('Site.form.ok'), 'attr') . '"';
+            ?>
             <?php if (session()->getFlashdata('success')): ?>
-                <div class="alert alert--success" role="status"><?= esc(session()->getFlashdata('success')) ?></div>
+                <div class="alert alert--success" role="status"<?= $swal('success', lang('Site.form.successTitle')) ?>><?= esc(session()->getFlashdata('success')) ?></div>
             <?php endif ?>
             <?php if (session()->getFlashdata('error')): ?>
-                <div class="alert alert--error" role="alert"><?= esc(session()->getFlashdata('error')) ?></div>
+                <div class="alert alert--error" role="alert"<?= $swal('error', lang('Site.form.errorTitle')) ?>><?= esc(session()->getFlashdata('error')) ?></div>
             <?php endif ?>
             <?php if ($errors): ?>
-                <div class="alert alert--error" role="alert"><?= esc(lang('Site.form.checkFields')) ?></div>
+                <div class="alert alert--error" role="alert"<?= $swal('warning', lang('Site.form.checkTitle')) ?>><?= esc(lang('Site.form.checkFields')) ?></div>
             <?php endif ?>
 
-            <form class="form" action="<?= page_url('contact-us') ?>" method="post" novalidate>
+            <form class="form" action="<?= page_url('contact-us') ?>" method="post" novalidate data-sending-title="<?= esc(lang('Site.form.sendingTitle'), 'attr') ?>" data-sending-text="<?= esc(lang('Site.form.sendingText'), 'attr') ?>">
                 <?= csrf_field() ?>
                 <!-- Campo trampa contra spam: las personas no lo ven -->
                 <div class="form__hp" aria-hidden="true">

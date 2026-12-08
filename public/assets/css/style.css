@@ -456,6 +456,14 @@ p { margin: 0 0 1em; }
 .wa-float:hover { transform: scale(1.07); color: var(--white); }
 .wa-float svg { width: 30px; height: 30px; fill: currentColor; }
 
+/* ---------- Ventanas del formulario (SweetAlert2) con el estilo del sitio ---------- */
+.swal-yd.swal2-popup { font-family: var(--font-body); border-radius: 14px; padding: 2em 1.5em 1.75em; }
+.swal-yd .swal2-title { font-family: var(--font-head); color: var(--navy); font-size: 26px; }
+.swal-yd .swal2-html-container { color: var(--text); font-size: 16px; line-height: 1.6; }
+.swal-yd .swal2-actions { margin-top: 1.4em; }
+.swal-yd .swal2-loader { border-color: var(--navy) transparent var(--navy) transparent; }
+.swal2-container.swal2-backdrop-show { background: rgba(17, 26, 74, .45); }
+
 /* ---------- Animaciones ----------
    Sutiles y rápidas: solo opacidad y desplazamiento (no recalculan el diseño de la página).
    Todo queda desactivado si el sistema del visitante pide menos movimiento. */

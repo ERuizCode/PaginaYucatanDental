@@ -67,6 +67,13 @@ return [
         'sendError'    => 'We could not send your request right now. Please email us directly.',
         'tooMany'      => 'You have sent several requests in a short time. Please wait a few minutes and try again.',
         'consentError' => 'You must accept the Privacy Notice to send your request.',
+        // Pop-up windows (SweetAlert2)
+        'successTitle' => 'Request sent!',
+        'errorTitle'   => 'Could not send',
+        'checkTitle'   => 'Some details are missing',
+        'sendingTitle' => 'Sending your request…',
+        'sendingText'  => 'This will only take a few seconds.',
+        'ok'           => 'OK',
     ],
     'notFound' => [
         'title' => 'Page not found',
