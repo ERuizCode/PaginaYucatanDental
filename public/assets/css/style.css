@@ -155,6 +155,9 @@ p { margin: 0 0 1em; }
 .btn--sm { padding: 10px 18px; font-size: 15px; }
 .btn svg { width: 18px; height: 18px; vertical-align: -3px; margin-right: 8px; fill: currentColor; }
 .btn--light { background: var(--white); color: var(--navy); }
+/* Verde WhatsApp oscurecido para que el texto blanco tenga 5.4:1 de contraste */
+.btn--wa { background: #157a3a; color: var(--white); }
+.btn--wa:hover { background: #0f6b34; color: var(--white); }
 .btn--light:hover { background: var(--soft); color: var(--navy); }
 
 /* ---------- Barra superior y encabezado ---------- */
@@ -524,6 +527,10 @@ p { margin: 0 0 1em; }
 /* ---------- Botón de cita en el encabezado y WhatsApp flotante ---------- */
 .main-nav .main-nav__cta { flex: none; padding: 10px 18px; font-size: 15px; color: var(--white); border: 2px solid transparent; }
 .main-nav .main-nav__cta:hover { color: var(--white); border-color: transparent; }
+.main-nav .main-nav__wa { display: none; padding: 10px 18px; font-size: 15px; color: var(--white); border: 2px solid transparent; }
+.main-nav .main-nav__wa:hover { color: var(--white); border-color: transparent; }
+.contact-wa { margin: 0 0 28px; padding: 18px 20px; border-radius: 12px; background: var(--soft); }
+.contact-wa p { margin: 0 0 12px; }
 .wa-float {
     position: fixed; right: 22px; bottom: 22px; z-index: 60;
     width: 56px; height: 56px; border-radius: 50%;
@@ -778,6 +785,7 @@ b.fx { font-weight: 800; }
     .main-nav li + li { border-top: 1px solid var(--line); }
     .lang-switch { margin: 6px 20px 16px; }
     .main-nav .main-nav__cta { display: block; margin: 0 20px 20px; text-align: center; }
+    .main-nav .main-nav__wa { display: block; margin: -8px 20px 20px; text-align: center; }
 
     .site-footer__grid { grid-template-columns: 1fr 1fr; }
     .slider__track { grid-auto-columns: calc((100% - 30px) / 2); }

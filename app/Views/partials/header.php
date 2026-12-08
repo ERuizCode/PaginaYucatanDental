@@ -55,6 +55,8 @@ $return = $current === '' ? '/' : '/' . $current . '/';
             </form>
 
             <a class="btn btn--sm main-nav__cta" href="<?= page_url('contact-us') ?>"><?= esc(lang('Site.cta.book')) ?></a>
+            <!-- Solo en el menú del celular (en escritorio está el botón flotante de WhatsApp) -->
+            <a class="btn btn--sm btn--wa main-nav__wa" href="<?= esc(whatsapp_url(), 'attr') ?>" target="_blank" rel="noopener noreferrer"><?= view('partials/icon-whatsapp') ?><?= esc(lang('Site.cta.whatsapp')) ?></a>
         </nav>
     </div>
 </header>

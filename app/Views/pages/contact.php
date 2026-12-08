@@ -37,6 +37,12 @@ $error   = static fn (string $f): string => isset($errors[$f]) ? '<small class="
                 <p><?= esc(lang('Pages.contact.text')) ?></p>
             </header>
 
+            <!-- También se puede agendar por WhatsApp -->
+            <div class="contact-wa">
+                <p><?= esc(lang('Pages.contact.waText')) ?></p>
+                <a class="btn btn--wa" href="<?= esc(whatsapp_url(), 'attr') ?>" target="_blank" rel="noopener noreferrer"><?= view('partials/icon-whatsapp') ?><?= esc(lang('Site.cta.whatsapp')) ?></a>
+            </div>
+
             <?php
             // Avisos del resultado. Con JavaScript, contact.js los muestra en una ventana (SweetAlert2);
             // sin JavaScript se ven aquí como siempre.

@@ -94,6 +94,7 @@ return [
         'heading'     => 'Solicite una cita',
         'text'        => 'En Yucatan Dental cuidamos su salud dental con atención y compromiso. Con gusto responderemos sus preguntas de manera clara y oportuna, para que pueda tomar las mejores decisiones sobre su tratamiento.',
         'imgAlt'      => 'Recepción de Yucatan Dental',
+        'waText'      => '¿Prefiere WhatsApp? Escríbanos y le respondemos por ahí, o llene el formulario.',
     ],
     'privacy' => [
         'title'       => 'Aviso de Privacidad',

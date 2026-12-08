@@ -95,6 +95,7 @@ return [
         'heading'     => 'Request an Appointment',
         'text'        => 'Yucatan Dental will take good care of you and your dental needs. We welcome your questions, which we will answer as quickly and thoroughly as possible so that you can make your decisions.',
         'imgAlt'      => 'Yucatan Dental reception',
+        'waText'      => 'Prefer WhatsApp? Message us and we will reply there, or fill out the form.',
     ],
     'privacy' => [
         'title'       => 'Privacy Notice',
