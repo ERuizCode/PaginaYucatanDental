@@ -557,6 +557,9 @@ html.a11y-spacing :is(p, li, dd, dt, blockquote, label, summary) { line-height: 
 html.a11y-spacing :is(p, .service__note) { text-align: left !important; hyphens: manual !important; -webkit-hyphens: manual !important; }
 html.a11y-spacing p { margin-bottom: 1.4em; }
 
+/* Inicio de las palabras en negritas (las marcas <b class="fx"> las pone main.js). */
+b.fx { font-weight: 800; }
+
 /* ---------- Ventanas del formulario (SweetAlert2) con el estilo del sitio ---------- */
 .swal-yd.swal2-popup { font-family: var(--font-body); border-radius: 14px; padding: 2em 1.5em 1.75em; }
 .swal-yd .swal2-title { font-family: var(--font-head); color: var(--navy); font-size: 26px; }

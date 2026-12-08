@@ -163,10 +163,46 @@
         let prefs = {};
         try { prefs = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { prefs = {}; }
 
+        // "Resaltar el inicio de las palabras": pone en negritas la primera parte de cada palabra
+        // del contenido (no en títulos, botones, formularios ni menús). Al desactivarlo se deja
+        // el texto exactamente como estaba.
+        const content = document.querySelector('main');
+        const WORD = /^([^\p{L}\p{N}]*)([\p{L}\p{N}][\p{L}\p{N}'’-]*)([\s\S]*)$/u;
+        const SKIP_WORDS = 'script, style, svg, button, input, textarea, select, summary, strong, figcaption, dt, h1, h2, h3, h4, h5, h6, .h2, .h3, .h4, .h5, .btn, .eyebrow, .sr-only, b.fx';
+        const markWords = () => {
+            if (!content || content.querySelector('b.fx')) return;
+            const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT, {
+                acceptNode: (node) => (node.textContent.trim() && !node.parentElement.closest(SKIP_WORDS)
+                    ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+            });
+            const nodes = [];
+            while (walker.nextNode()) nodes.push(walker.currentNode);
+            nodes.forEach((node) => {
+                const fragment = document.createDocumentFragment();
+                node.textContent.split(/(\s+)/).forEach((token) => {
+                    const m = token.match(WORD);
+                    if (!m) { fragment.append(token); return; }
+                    const word = m[2];
+                    const cut = word.length <= 3 ? 1 : Math.ceil(word.length * 0.45);
+                    const bold = document.createElement('b');
+                    bold.className = 'fx';
+                    bold.textContent = word.slice(0, cut);
+                    fragment.append(m[1], bold, word.slice(cut) + m[3]);
+                });
+                node.replaceWith(fragment);
+            });
+        };
+        const unmarkWords = () => {
+            if (!content) return;
+            content.querySelectorAll('b.fx').forEach((b) => b.replaceWith(b.textContent));
+            content.normalize();
+        };
+
         const apply = () => {
             html.classList.remove('a11y-text-1', 'a11y-text-2');
             if (prefs.text === 1 || prefs.text === 2) html.classList.add('a11y-text-' + prefs.text);
-            ['contrast', 'links', 'motion', 'spacing'].forEach((key) => html.classList.toggle('a11y-' + key, prefs[key] === true));
+            ['contrast', 'links', 'motion', 'spacing', 'wordstart'].forEach((key) => html.classList.toggle('a11y-' + key, prefs[key] === true));
+            if (prefs.wordstart === true) markWords(); else unmarkWords();
             a11y.querySelectorAll('[data-a11y-text]').forEach((b) => {
                 b.setAttribute('aria-pressed', String(Number(b.dataset.a11yText) === (prefs.text || 0)));
             });

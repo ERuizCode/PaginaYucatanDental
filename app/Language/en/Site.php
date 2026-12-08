@@ -93,6 +93,7 @@ return [
         'links'    => 'Underline links',
         'motion'   => 'Stop animations',
         'spacing'  => 'More letter and line spacing',
+        'wordstart' => 'Bold word beginnings',
         'reset'    => 'Reset',
         'note'     => 'Your preferences are saved only in this browser.',
     ],

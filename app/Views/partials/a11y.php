@@ -9,6 +9,7 @@ $options = [
     'links'    => '<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/>',
     'motion'   => '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
     'spacing'  => '<path d="M4 6h16M4 12h16M4 18h10"/>',
+    'wordstart' => '<path d="M7 5h5a3.5 3.5 0 0 1 0 7H7zM7 12h6a3.5 3.5 0 0 1 0 7H7z" stroke-width="2.6"/>',
 ];
 ?>
 <div class="a11y" data-a11y hidden>
