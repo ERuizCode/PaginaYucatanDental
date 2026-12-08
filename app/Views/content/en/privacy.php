@@ -31,6 +31,7 @@ $clinic = config('Clinic');
 
 <h2>6. Cookies</h2>
 <p>This website only uses technical cookies required for it to work: a session cookie, a form security cookie (CSRF protection) and one that remembers the language you chose. We do not use advertising or tracking cookies.</p>
+<p>The map on the Locations page and the video on the home page are Google services (Google Maps and YouTube). The video only loads if you press play, and it uses YouTube's privacy-enhanced mode. When you use them, Google may store data under its own privacy policy.</p>
 
 <h2>7. Changes to this notice</h2>
 <p>Any change to this Privacy Notice will be published on this page.</p>

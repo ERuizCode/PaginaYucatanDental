@@ -29,7 +29,7 @@ $clinic = config('Clinic');
 <h2>Known limitations</h2>
 <ul>
     <li><strong>Google map</strong> on the Locations page: it is Google content and its accessibility is outside our control. The full address is also shown as text on the same page.</li>
-    <li><strong>Clinic video</strong>: it opens on YouTube, outside this site.</li>
+    <li><strong>Clinic video</strong> on the home page: it plays in the YouTube player, whose accessibility is outside our control.</li>
     <li><strong>External websites</strong> (hotels and other links on the Dental Tourist page): we do not control them.</li>
 </ul>
 

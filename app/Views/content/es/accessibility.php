@@ -29,7 +29,7 @@ $clinic = config('Clinic');
 <h2>Limitaciones conocidas</h2>
 <ul>
     <li><strong>Mapa de Google</strong> en la página de Ubicación: es contenido de Google y su accesibilidad no depende de nosotros. La dirección completa también aparece como texto en la misma página.</li>
-    <li><strong>Video del consultorio</strong>: se abre en YouTube, fuera de este sitio.</li>
+    <li><strong>Video del consultorio</strong> en la portada: se reproduce con el reproductor de YouTube, cuya accesibilidad no depende de nosotros.</li>
     <li><strong>Sitios externos</strong> (hoteles y otros enlaces de la página de Turismo dental): no los controlamos.</li>
 </ul>
 

@@ -107,6 +107,26 @@
         });
     }
 
+    // Video de la portada: el reproductor de YouTube (modo de privacidad mejorada) solo se carga
+    // cuando la persona presiona reproducir; antes no se conecta nada con YouTube.
+    document.querySelectorAll('[data-video]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+            // Ctrl/Cmd/Shift + clic o clic central: dejar que el navegador abra YouTube como enlace normal.
+            if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            event.preventDefault();
+            const frame = document.createElement('iframe');
+            frame.className = 'video-frame';
+            frame.src = link.dataset.video;
+            frame.title = link.dataset.videoTitle;
+            frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+            frame.allowFullscreen = true;
+            frame.referrerPolicy = 'strict-origin-when-cross-origin';
+            link.parentElement.classList.add('is-playing');
+            link.replaceWith(frame);
+            frame.focus();
+        });
+    });
+
     document.querySelectorAll('[data-slider]').forEach((slider) => {
         const track = slider.querySelector('[data-slider-track]');
         // Si todo cabe a la vista no hay nada que recorrer: se ocultan flechas y pausa, y no avanza solo.

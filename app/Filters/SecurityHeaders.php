@@ -32,7 +32,7 @@ class SecurityHeaders implements FilterInterface
             "img-src 'self' data:",
             "font-src 'self'",
             "connect-src 'self'",
-            'frame-src https://maps.google.com https://www.google.com',
+            'frame-src https://maps.google.com https://www.google.com https://www.youtube-nocookie.com',
             "form-action 'self'",
             "base-uri 'self'",
             "object-src 'none'",

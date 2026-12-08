@@ -30,7 +30,8 @@ return [
         'f3Text'      => 'Atendemos a pacientes de otros países con atención personalizada en inglés',
         'dedicated'   => 'Totalmente dedicados a su salud dental',
         'dedicatedText' => 'Yucatan Dental ofrece una amplia variedad de servicios dentales, como odontología estética y prostodoncia, implantología, ortodoncia y disciplinas dentales integradas, con un alto estándar de atención y el apoyo de especialistas calificados. Usamos software dental para los expedientes de nuestros pacientes y radiografía digital. Para prótesis usamos tecnología de Nobel Biocare e Ivoclar Vivadent, y para implantes dentales, productos de Nobel Biocare, 3i y Straumann.',
-        'video'       => 'Vea nuestro video en YouTube',
+        'video'       => 'Reproducir el video de Yucatan Dental',
+        'videoTitle'  => 'Video de Yucatan Dental',
         'eyebrow'     => 'Nuestros pacientes',
         'say'         => 'Lo que dicen de nosotros',
         'sayText'     => 'Nuestros pacientes nos visitan desde muchos países, aunque la mayoría viene de Estados Unidos, Canadá y México.',
@@ -91,7 +92,7 @@ return [
         'description' => 'Solicite una cita o pregunte por un tratamiento en Yucatan Dental, Mérida. Le respondemos personalmente, en español o en inglés.',
         'eyebrow'     => 'Contáctenos',
         'heading'     => 'Solicite una cita',
-        'text'        => 'En Yucatan Dental cuidaremos muy bien de usted y de su salud dental. Con gusto respondemos sus preguntas lo más pronto y completo posible para que pueda tomar sus decisiones.',
+        'text'        => 'En Yucatan Dental cuidamos su salud dental con atención y compromiso. Con gusto responderemos sus preguntas de manera clara y oportuna, para que pueda tomar las mejores decisiones sobre su tratamiento.',
         'imgAlt'      => 'Recepción de Yucatan Dental',
     ],
     'privacy' => [

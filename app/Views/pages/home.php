@@ -79,7 +79,8 @@ $clinic = config('Clinic');
         <p class="signature__name">Jesús Manuel Sánchez Ruz</p>
     </div>
     <div class="dedicated__media bg-dedicated">
-        <a class="play" href="<?= esc($clinic->videoUrl, 'attr') ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= esc(lang('Pages.home.video'), 'attr') ?>">
+        <!-- Sin JavaScript el enlace lleva a YouTube; con JavaScript el video se reproduce aquí al presionarlo. -->
+        <a class="play" href="<?= esc($clinic->videoUrl, 'attr') ?>" data-video="<?= esc($clinic->videoEmbed, 'attr') ?>" data-video-title="<?= esc(lang('Pages.home.videoTitle'), 'attr') ?>" aria-label="<?= esc(lang('Pages.home.video'), 'attr') ?>">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         </a>
     </div>
