@@ -20,6 +20,7 @@ $pages = [
     'our-locations'  => 'Locations::index',
     'contact-us'     => 'Contact::index',
     'privacy-notice' => 'Privacy::index', // página nueva (Aviso de Privacidad)
+    'accessibility'  => 'Accessibility::index', // página nueva (Declaración de accesibilidad)
 ];
 
 foreach ($pages as $path => $handler) {

@@ -90,6 +90,10 @@ return [
         'title'       => 'Aviso de Privacidad',
         'description' => 'Aviso de Privacidad de Yucatan Dental: cómo usamos y protegemos los datos personales que nos comparte.',
     ],
+    'accessibility' => [
+        'title'       => 'Declaración de accesibilidad',
+        'description' => 'Declaración de accesibilidad de Yucatan Dental: qué hicimos para que el sitio sea accesible, sus limitaciones y cómo reportar una barrera.',
+    ],
     'notFound' => [
         'title' => 'Página no encontrada',
     ],

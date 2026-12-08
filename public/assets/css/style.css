@@ -406,6 +406,7 @@ p { margin: 0 0 1em; }
 .hours dd { margin: 0; }
 .site-footer__bottom { border-top: 1px solid rgba(255, 255, 255, .1); padding: 14px 0; font-size: 13px; }
 .site-footer__bottom a { display: inline-block; padding: 4px 0; }
+.site-footer__legal { display: flex; flex-wrap: wrap; column-gap: 20px; }
 
 /* ---------- Mejoras: imágenes de fondo (antes estaban en style="", bloqueado por la CSP) ---------- */
 .bg-services { background-image: url("../img/services-self.webp"); }
@@ -499,6 +500,16 @@ p { margin: 0 0 1em; }
     box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
 }
 .a11y__toggle svg { width: 32px; height: 32px; fill: currentColor; }
+/* Indicador de opciones activas */
+.a11y__badge {
+    position: absolute; top: -6px; right: -6px; min-width: 24px; height: 24px; padding: 0 6px;
+    display: grid; place-items: center; border-radius: 999px; border: 2px solid var(--white);
+    background: var(--orange); color: var(--white); font: 700 13px/1 var(--font-head);
+}
+.a11y__badge[hidden] { display: none; }
+.a11y__note a { white-space: nowrap; }
+.a11y-open[hidden], [data-a11y-open][hidden] { display: none; }
+.a11y-open { background: none; border: 0; padding: 4px 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .a11y__toggle:hover, .a11y__toggle[aria-expanded="true"] { background: var(--navy-dark); }
 .a11y__panel {
     position: fixed; right: 22px; bottom: 158px; z-index: 61;
@@ -556,6 +567,12 @@ html.a11y-contrast .service, html.a11y-contrast .testimonial, html.a11y-contrast
 
 /* Letra de alta legibilidad en todo el sitio (textos y títulos). */
 html.a11y-font { --font-body: "Atkinson Hyperlegible Next", sans-serif; --font-head: "Atkinson Hyperlegible Next", sans-serif; }
+
+/* Foco del teclado resaltado: contorno naranja grueso con halo blanco (visible en cualquier fondo). */
+html.a11y-focus :focus-visible {
+    outline: 4px solid var(--orange) !important; outline-offset: 3px !important;
+    box-shadow: 0 0 0 9px var(--white), 0 0 0 11px var(--navy-dark) !important;
+}
 
 /* Subrayar enlaces (no solo el color los distingue). */
 html.a11y-links a:not(.btn):not(.wa-float):not(.play):not(.skip-link):not(.site-header__logo) { text-decoration: underline !important; text-underline-offset: 3px; }

@@ -10,12 +10,14 @@ $options = [
     'motion'   => '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
     'font'     => '<path d="M3 19 8 5l5 14M4.8 14h6.4"/><path d="M20 19v-6a3 3 0 0 0-5.5-1.6M20 16.5a3 2.5 0 1 1-3-2.5h3"/>',
     'spacing'  => '<path d="M4 6h16M4 12h16M4 18h10"/>',
+    'focus'    => '<rect x="4" y="7" width="16" height="10" rx="2"/><path d="M2 4h4M18 4h4M2 20h4M18 20h4"/>',
     'wordstart' => '<path d="M7 5h5a3.5 3.5 0 0 1 0 7H7zM7 12h6a3.5 3.5 0 0 1 0 7H7z" stroke-width="2.6"/>',
 ];
 ?>
 <div class="a11y" data-a11y hidden>
-    <button class="a11y__toggle" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="<?= esc(lang('Site.a11y.button'), 'attr') ?>" title="<?= esc(lang('Site.a11y.button'), 'attr') ?>">
+    <button class="a11y__toggle" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="<?= esc(lang('Site.a11y.button'), 'attr') ?>" title="<?= esc(lang('Site.a11y.button'), 'attr') ?>" data-label="<?= esc(lang('Site.a11y.button'), 'attr') ?>" data-label-active="<?= esc(lang('Site.a11y.active'), 'attr') ?>">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5c2.6.8 5.3 1.2 8 1.2s5.4-.4 8-1.2l.5 1.9c-2.1.7-4.3 1.1-6.5 1.3V14l2.2 7.3-1.9.6L12 15.5l-2.3 6.4-1.9-.6L10 14v-2.3c-2.2-.2-4.4-.6-6.5-1.3z"/></svg>
+        <span class="a11y__badge" data-a11y-badge hidden aria-hidden="true"></span>
     </button>
 
     <div class="a11y__panel" id="a11y-panel" role="dialog" aria-labelledby="a11y-title" hidden>
@@ -46,6 +48,6 @@ $options = [
         <?php endforeach ?>
 
         <button class="a11y__reset" type="button" data-a11y-reset><?= esc(lang('Site.a11y.reset')) ?></button>
-        <p class="a11y__note"><?= esc(lang('Site.a11y.note')) ?></p>
+        <p class="a11y__note"><?= esc(lang('Site.a11y.note')) ?> <a href="<?= page_url('accessibility') ?>"><?= esc(lang('Site.a11y.statement')) ?></a></p>
     </div>
 </div>

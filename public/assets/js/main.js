@@ -198,34 +198,56 @@
             content.normalize();
         };
 
+        const KEYS = ['contrast', 'links', 'motion', 'font', 'focus', 'spacing', 'wordstart'];
+        // Si el sistema ya pide "reducir movimiento" y el visitante no ha elegido nada,
+        // la opción "Detener animaciones" aparece activada (refleja lo que ya ocurre).
+        const systemCalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isOn = (key) => (key === 'motion' && prefs.motion === undefined ? systemCalm : prefs[key] === true);
+        const badge = a11y.querySelector('[data-a11y-badge]');
+
         const apply = () => {
             html.classList.remove('a11y-text-1', 'a11y-text-2');
             if (prefs.text === 1 || prefs.text === 2) html.classList.add('a11y-text-' + prefs.text);
-            ['contrast', 'links', 'motion', 'font', 'spacing', 'wordstart'].forEach((key) => html.classList.toggle('a11y-' + key, prefs[key] === true));
+            KEYS.forEach((key) => html.classList.toggle('a11y-' + key, isOn(key)));
             if (prefs.wordstart === true) markWords(); else unmarkWords();
             a11y.querySelectorAll('[data-a11y-text]').forEach((b) => {
                 b.setAttribute('aria-pressed', String(Number(b.dataset.a11yText) === (prefs.text || 0)));
             });
             a11y.querySelectorAll('[data-a11y-toggle]').forEach((b) => {
-                b.setAttribute('aria-pressed', String(prefs[b.dataset.a11yToggle] === true));
+                b.setAttribute('aria-pressed', String(isOn(b.dataset.a11yToggle)));
             });
+
+            // Indicador en el botón: cuántas opciones eligió el visitante (también para lectores de pantalla).
+            const active = (prefs.text ? 1 : 0) + KEYS.filter((key) => prefs[key] === true).length;
+            badge.hidden = active === 0;
+            badge.textContent = String(active);
+            toggleBtn.setAttribute('aria-label', active
+                ? toggleBtn.dataset.label + ', ' + toggleBtn.dataset.labelActive.replace('{0}', active)
+                : toggleBtn.dataset.label);
+
             try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) { /* sin almacenamiento: dura solo esta visita */ }
         };
 
+        let opener = toggleBtn; // el foco regresa al botón que abrió el panel
         const setOpen = (open, returnFocus = false) => {
             panel.hidden = !open;
             toggleBtn.setAttribute('aria-expanded', String(open));
             if (open) panel.querySelector('[data-a11y-text][aria-pressed="true"]')?.focus();
-            else if (returnFocus) toggleBtn.focus();
+            else if (returnFocus) opener.focus();
         };
 
-        toggleBtn.addEventListener('click', () => setOpen(panel.hidden));
+        toggleBtn.addEventListener('click', () => { opener = toggleBtn; setOpen(panel.hidden); });
+        // Otros accesos al panel (enlace del pie y la declaración de accesibilidad).
+        document.querySelectorAll('[data-a11y-open]').forEach((b) => {
+            b.hidden = false;
+            b.addEventListener('click', () => { opener = b; setOpen(true); });
+        });
         a11y.querySelector('[data-a11y-close]').addEventListener('click', () => setOpen(false, true));
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && !panel.hidden) setOpen(false, true);
         });
         document.addEventListener('click', (e) => {
-            if (!panel.hidden && !a11y.contains(e.target)) setOpen(false);
+            if (!panel.hidden && !a11y.contains(e.target) && !e.target.closest('[data-a11y-open]')) setOpen(false);
         });
         // Si el foco del teclado sale del panel (Tab después de la última opción), se cierra.
         a11y.addEventListener('focusout', (e) => {
@@ -238,7 +260,7 @@
         }));
         a11y.querySelectorAll('[data-a11y-toggle]').forEach((b) => b.addEventListener('click', () => {
             const key = b.dataset.a11yToggle;
-            prefs[key] = !prefs[key];
+            prefs[key] = !isOn(key);
             apply();
             if (key === 'motion' && prefs.motion) document.dispatchEvent(new CustomEvent('yd:stop-motion'));
         }));

@@ -91,6 +91,10 @@ return [
         'title'       => 'Privacy Notice',
         'description' => 'Privacy Notice of Yucatan Dental: how we use and protect the personal data you share with us.',
     ],
+    'accessibility' => [
+        'title'       => 'Accessibility Statement',
+        'description' => 'Accessibility statement of Yucatan Dental: what we did to make the site accessible, its known limitations and how to report a barrier.',
+    ],
     'notFound' => [
         'title' => 'Page not found',
     ],

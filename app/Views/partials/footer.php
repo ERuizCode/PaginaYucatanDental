@@ -37,7 +37,10 @@
     <div class="site-footer__bottom">
         <div class="container site-footer__bottom-inner">
             <span>© <?= date('Y') ?> <?= esc($clinic->name) ?>. <?= lang('Site.footer.rights') ?></span>
-            <a href="<?= page_url('privacy-notice') ?>"><?= lang('Site.menu.privacy') ?></a>
+            <span class="site-footer__legal">
+                <a href="<?= page_url('privacy-notice') ?>"><?= lang('Site.menu.privacy') ?></a>
+                <a href="<?= page_url('accessibility') ?>"><?= lang('Site.menu.accessibility') ?></a>
+            </span>
         </div>
     </div>
 </footer>
