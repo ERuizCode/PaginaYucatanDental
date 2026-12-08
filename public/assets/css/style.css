@@ -364,50 +364,6 @@ p { margin: 0 0 1em; }
 .hours dd { margin: 0; }
 .site-footer__bottom { border-top: 1px solid rgba(255, 255, 255, .1); padding: 18px 0; font-size: 13px; }
 
-/* ---------- Responsivo ---------- */
-@media (max-width: 1240px) {
-    .main-nav, .main-nav ul { gap: 18px; }
-    .main-nav a { font-size: 13px; letter-spacing: .06em; }
-}
-
-@media (max-width: 1100px) {
-    .site-footer__grid { grid-template-columns: 1fr 1fr; }
-}
-
-@media (max-width: 1020px) {
-    .nav-toggle { display: block; }
-    .main-nav {
-        position: absolute; left: 0; right: 0; top: 100%;
-        background: var(--white);
-        border-bottom: 1px solid var(--line);
-        display: none;
-    }
-    .is-open .main-nav { display: block; }
-    .lang-switch { margin: 0 20px 20px; }
-    .main-nav ul { flex-direction: column; gap: 0; padding: 10px 20px 20px; }
-    .main-nav a { display: block; padding: 12px 0; border: 0; }
-
-    .grid-2, .grid-faq, .dedicated, .ask, .services { grid-template-columns: 1fr; }
-    .features { grid-template-columns: 1fr; gap: 26px; }
-    .doctor--reverse > img { order: 0; }
-    .dedicated__text { padding: 70px 20px; }
-    .dedicated__media { min-height: 320px; }
-    .ask__text { padding: 40px 20px; }
-    .faq-img { position: static; max-width: 420px; }
-    .slider__track { grid-auto-columns: 100%; }
-    .section { padding: 60px 0; }
-    .page-hero, .page-hero--tall { padding: 80px 0; }
-}
-
-@media (max-width: 600px) {
-    .topbar__inner { justify-content: center; text-align: center; }
-    .topbar__inner > .topbar__item { display: none; }
-    .form__row, .site-footer__grid { grid-template-columns: 1fr; }
-    .service__meta div { grid-template-columns: 1fr; gap: 0; }
-    .slider { padding: 0; }
-    .slider__btn { display: none; }
-}
-
 /* ---------- Mejoras: imágenes de fondo (antes estaban en style="", bloqueado por la CSP) ---------- */
 .bg-services { background-image: url("../img/services-self.webp"); }
 .bg-tourist { background-image: url("../img/turismo-medicomerida.webp"); }
@@ -491,23 +447,6 @@ p { margin: 0 0 1em; }
     @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 }
 
-@media (max-width: 1240px) {
-    .main-nav__cta { display: none; }
-}
-@media (max-width: 1020px) {
-    .main-nav__cta { display: inline-block; margin: 0 20px 20px; }
-    .hero__inner { grid-template-columns: 1fr; gap: 40px; }
-    .hero { padding: 48px 0; }
-    .trust__grid { grid-template-columns: 1fr 1fr; }
-    .trust__item:nth-child(3) { border-left: 0; }
-    .trust__item:nth-child(n+3) { border-top: 1px solid var(--line); }
-}
-@media (max-width: 600px) {
-    .trust__grid { grid-template-columns: 1fr; }
-    .trust__item + .trust__item { border-left: 0; border-top: 1px solid var(--line); }
-    .hero__lead { font-size: 17px; }
-    .hero__actions .btn { flex: 1 1 100%; text-align: center; }
-}
 
 /* ---------- Texto justificado ----------
    Solo en párrafos largos de columnas anchas. No en títulos, textos centrados,
@@ -540,4 +479,93 @@ p { margin: 0 0 1em; }
         hyphens: manual;
         -webkit-hyphens: manual;
     }
+}
+
+/* ======================================================================
+   Responsivo: un solo lugar con todos los puntos de corte.
+   - Más de 1280 px:   menú completo con botón "Agendar cita".
+   - 1101 a 1280 px:   menú completo sin el botón (para que no se apriete).
+   - 1100 px o menos:  menú de hamburguesa (tabletas y laptops pequeñas).
+   - 900 px o menos:   las secciones de dos columnas pasan a una.
+   - 600 px o menos:   celular.
+   ====================================================================== */
+@media (max-width: 1200px) {
+    /* La franja de confianza en 2 x 2 para que los textos no queden apretados. */
+    .trust__grid { grid-template-columns: 1fr 1fr; }
+    .trust__item:nth-child(3) { border-left: 0; }
+    .trust__item:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+
+@media (max-width: 1280px) {
+    .main-nav, .main-nav ul { gap: 20px; }
+    .main-nav a { font-size: 15px; }
+    .main-nav .main-nav__cta { display: none; }
+}
+
+@media (max-width: 1100px) {
+    /* Menú de hamburguesa */
+    .nav-toggle { display: block; }
+    .main-nav {
+        position: absolute; left: 0; right: 0; top: 100%;
+        display: none;
+        background: var(--white);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 16px 30px rgba(17, 26, 74, .08);
+    }
+    .is-open .main-nav { display: block; }
+    .main-nav ul { flex-direction: column; gap: 0; padding: 10px 20px; }
+    .main-nav a { display: block; padding: 12px 0; border: 0; font-size: 17px; }
+    .main-nav li + li { border-top: 1px solid var(--line); }
+    .lang-switch { margin: 6px 20px 16px; }
+    .main-nav .main-nav__cta { display: block; margin: 0 20px 20px; text-align: center; }
+
+    .site-footer__grid { grid-template-columns: 1fr 1fr; }
+    .slider__track { grid-auto-columns: calc((100% - 30px) / 2); }
+    .hero__inner { gap: 40px; }
+}
+
+@media (max-width: 900px) {
+    .section { padding: 64px 0; }
+    .grid-2, .grid-faq, .dedicated, .ask, .services, .features { grid-template-columns: minmax(0, 1fr); }
+    .grid-2, .grid-faq { gap: 36px; }
+
+    /* Portada en una columna: el texto primero y la foto con altura limitada. */
+    .hero { padding: 48px 0; }
+    .hero__inner { grid-template-columns: 1fr; }
+    .hero__media img { aspect-ratio: 16 / 9; max-height: 440px; object-position: 60% 25%; }
+
+    /* Fotos: que no ocupen toda la pantalla al quedar en una columna. */
+    .intro img { aspect-ratio: 16 / 9; }
+    .grid-2 > img { width: 100%; max-height: 420px; object-fit: cover; }
+    .doctor img { max-width: 420px; }
+    .doctor--reverse > img { order: 0; }
+    .faq-img { position: static; width: 100%; max-width: 420px; }
+
+    .dedicated__text { padding: 64px 20px; }
+    .dedicated__media { min-height: 320px; }
+    .ask__text { padding: 40px 20px; }
+    .page-hero, .page-hero--tall { padding: 80px 0; }
+    .page-hero--plain { padding: 48px 0; }
+}
+
+@media (max-width: 600px) {
+    .topbar__inner { justify-content: center; text-align: center; }
+    .topbar__inner > .topbar__item { display: none; }
+    .topbar__group { gap: 6px 20px; justify-content: center; }
+    .form__row, .site-footer__grid { grid-template-columns: 1fr; }
+    .service__meta div { grid-template-columns: 1fr; gap: 0; }
+    .slider { padding: 0; }
+    .slider__track { grid-auto-columns: 100%; }
+    .slider__btn { display: none; }
+    .trust__grid { grid-template-columns: 1fr; }
+    .trust__item { padding: 24px 4px; }
+    .trust__item + .trust__item { border-left: 0; border-top: 1px solid var(--line); }
+    .hero__lead { font-size: 17px; }
+    .hero__actions .btn { flex: 1 1 100%; text-align: center; }
+    .hero__media img { aspect-ratio: 4 / 3; }
+    .wa-float { right: 16px; bottom: 16px; width: 52px; height: 52px; }
+}
+
+@media (max-width: 400px) {
+    .topbar__group .topbar__item:last-child { display: none; }
 }
