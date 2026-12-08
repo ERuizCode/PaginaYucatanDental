@@ -5,12 +5,12 @@
 return [
     'home' => [
         'title'       => 'Inicio',
-        'h1' => 'Dentistas especialistas en el corazón de Mérida',
+        'h1' => 'Especialistas dentales en el corazón de Mérida',
         'heroEyebrow' => 'Yucatan Dental · Centro Histórico, Mérida',
         'heroLead' => 'Odontología estética y prostodoncia, implantes y ortodoncia con especialistas certificados. Atención personalizada en español e inglés.',
         'heroCall' => 'O llámenos al',
         't1Title' => 'Más de 30 años de experiencia',
-        't1Text' => 'Ejerciendo la odontología desde 1994, con especialistas egresados de la UADY y la UNAM.',
+        't1Text' => 'Ejerciendo la odontología desde 1994, con especialistas egresados de la UADY.',
         't2Title' => 'Especialistas certificados',
         't2Text' => 'Prostodoncia, ortodoncia y rehabilitación bucal en un solo consultorio.',
         't3Title' => 'Atención en inglés',
@@ -59,7 +59,7 @@ return [
     ],
     'about' => [
         'title'       => 'Nosotros',
-        'description' => 'Conozca a los dentistas de Yucatan Dental en Mérida: Dr. Jesús Sánchez, Dra. Claudia Flota y Dra. Mar Cabrera, especialistas egresados de la UADY y la UNAM.',
+        'description' => 'Conozca a los dentistas de Yucatan Dental en Mérida: Dr. Jesús Sánchez, Dra. Claudia Flota y Dra. Mar Cabrera, especialistas egresados de la UADY.',
         'specialty'   => 'Especialidad:',
     ],
     'tourist' => [

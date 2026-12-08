@@ -6,12 +6,12 @@
 return [
     'home' => [
         'title'       => 'Inicio',
-        'h1' => 'Specialized dentists in the heart of Mérida',
+        'h1' => 'Dental specialists in the heart of Mérida',
         'heroEyebrow' => 'Yucatan Dental · Centro Histórico, Mérida',
         'heroLead' => 'Aesthetic and prosthetic dentistry, implants and orthodontics with certified specialists. Personal attention in English and Spanish.',
         'heroCall' => 'Or call us at',
         't1Title' => '30+ years of experience',
-        't1Text' => 'Practicing dentistry since 1994, with specialists trained at UADY and UNAM.',
+        't1Text' => 'Practicing dentistry since 1994, with specialists trained at UADY.',
         't2Title' => 'Certified specialists',
         't2Text' => 'Prosthodontics, orthodontics and oral rehabilitation in one office.',
         't3Title' => 'Attention in English',
@@ -60,7 +60,7 @@ return [
     ],
     'about' => [
         'title'       => 'About Us',
-        'description' => 'Meet the dentists of Yucatan Dental in Mérida: Dr. Jesús Sánchez, Dra. Claudia Flota and Dra. Mar Cabrera, specialists trained at UADY and UNAM.',
+        'description' => 'Meet the dentists of Yucatan Dental in Mérida: Dr. Jesús Sánchez, Dra. Claudia Flota and Dra. Mar Cabrera, specialists trained at UADY.',
         'specialty'   => 'Specialty:',
     ],
     'tourist' => [
