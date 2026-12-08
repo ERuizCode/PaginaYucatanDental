@@ -29,3 +29,14 @@ $translated = lang('Site.testimonials.translated');
         <span><?= esc(lang('Site.testimonials.pause')) ?></span>
     </button>
 </div>
+
+<?php $clinic = config('Clinic'); ?>
+<!-- Calificación en Google (dato real, se actualiza a mano en Config/Clinic.php). -->
+<div class="rating">
+    <span class="rating__stars" aria-hidden="true">★★★★★</span>
+    <p class="rating__text">
+        <strong><?= esc(lang('Site.testimonials.google', [$clinic->googleRating])) ?></strong>
+        · <?= esc(lang('Site.testimonials.googleCount', [$clinic->googleReviewCount])) ?>
+    </p>
+    <a class="rating__link" href="<?= esc($clinic->googleReviewsUrl, 'attr') ?>" target="_blank" rel="noopener noreferrer"><?= esc(lang('Site.testimonials.googleLink')) ?></a>
+</div>

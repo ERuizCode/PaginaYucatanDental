@@ -161,8 +161,8 @@
                 userPaused = paused;
                 pause.setAttribute('aria-pressed', String(paused));
                 pause.querySelector('span').textContent = paused ? pause.dataset.labelPlay : pause.dataset.labelPause;
-                pause.querySelector('[data-icon-pause]').hidden = paused;
-                pause.querySelector('[data-icon-play]').hidden = !paused;
+                pause.querySelector('[data-icon-pause]').toggleAttribute('hidden', paused); // SVG: .hidden no existe, se usa el atributo
+                pause.querySelector('[data-icon-play]').toggleAttribute('hidden', !paused);
                 if (paused) stop();
             };
             pause.hidden = false;

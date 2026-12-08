@@ -33,6 +33,15 @@ class Clinic extends BaseConfig
 
     public string $mapEmbed = 'https://maps.google.com/maps?q=Calle%2053%20518-B%2C%20Parque%20Santa%20Lucia%2C%20Centro%2C%2097000%20M%C3%A9rida%2C%20Yuc.&t=m&z=17&output=embed&iwloc=near';
 
+    /**
+     * Calificación en Google Maps (se muestra junto a las opiniones). ACTUALIZAR A MANO de vez en cuando:
+     * revisar la ficha en Google Maps y copiar la calificación y el número de opiniones.
+     * Última revisión: 2026-12-08.
+     */
+    public string $googleRating     = '4.9';
+    public int $googleReviewCount   = 42;
+    public string $googleReviewsUrl = 'https://maps.google.com/?cid=7219757734976632345';
+
     public string $videoUrl = 'https://www.youtube.com/watch?v=TMr6HTA_t8Y';
     /** Reproductor de YouTube en modo de privacidad mejorada; solo se carga al presionar reproducir. */
     public string $videoEmbed = 'https://www.youtube-nocookie.com/embed/TMr6HTA_t8Y?autoplay=1&rel=0';

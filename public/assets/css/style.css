@@ -266,6 +266,7 @@ p { margin: 0 0 1em; }
 .slider__pause[hidden] { display: none; }
 .slider__pause:hover { background: var(--soft); }
 .slider__pause svg { width: 14px; height: 14px; fill: currentColor; }
+.slider__pause svg[hidden] { display: none; } /* el atributo hidden no oculta SVG por sí solo */
 .slider__btn--next { right: 0; }
 .slider.is-static { padding-inline: 0; }
 .slider.is-static .slider__btn, .slider.is-static .slider__pause { display: none; }
@@ -459,6 +460,11 @@ p { margin: 0 0 1em; }
 .form__check input { margin-top: 2px; width: 24px; height: 24px; flex: none; accent-color: var(--orange); cursor: pointer; }
 
 /* ---------- Varios ---------- */
+.rating { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; margin-top: 18px; text-align: center; }
+.rating__stars { color: #b25e00; font-size: 22px; letter-spacing: 2px; line-height: 1; }
+.rating__text { margin: 0; color: var(--text); }
+.rating__text strong { color: var(--navy); }
+.rating__link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
 .testimonial__note { display: block; font-family: var(--font-body); font-weight: 400; font-size: 12px; color: var(--muted); }
 /* Espacio a la derecha para que el botón flotante de WhatsApp no tape el texto del pie. */
 .site-footer__bottom-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-right: 80px; }
