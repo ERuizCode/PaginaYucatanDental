@@ -36,7 +36,7 @@ return [
     ],
     'hoursShort' => 'Lun - Vie 9:00 - 17:00 · Sáb 10:00 - 13:00',
     'footer' => [
-        'mission'  => 'Ofrecemos servicios dentales integrales con especialistas que cumplen los más altos estándares, en un ambiente yucateco cálido y amigable.',
+        'mission'  => 'La misión de Yucatan Dental es ofrecer servicios integrales con especialistas que cumplen los más altos estándares, para mejorar la estética y la salud bucal de nuestros pacientes.',
         'hours'    => 'Horario',
         'contact'  => 'Contacto',
         'location' => 'Ubicación',

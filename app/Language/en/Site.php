@@ -36,7 +36,7 @@ return [
     ],
     'hoursShort' => 'Mon - Fri 9:00 - 17:00 · Sat 10:00 - 13:00',
     'footer' => [
-        'mission'  => 'We provide integrated dental services with specialists who adhere to the highest standards, in a friendly Yucatan environment.',
+        'mission'  => 'Yucatan Dental’s mission is to provide integrated services with specialists who adhere to the highest standards, to improve the aesthetics and oral health of our patients.',
         'hours'    => 'Work Hours',
         'contact'  => 'Contact Info',
         'location' => 'Our Location',
