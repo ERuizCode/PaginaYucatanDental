@@ -11,7 +11,10 @@
 <?= $this->section('content') ?>
 
 <section class="page-hero page-hero--plain">
-    <div class="container"><h1><?= esc(lang('Pages.privacy.title')) ?></h1></div>
+    <div class="container">
+        <?= view('partials/breadcrumb', ['path' => 'privacy-notice', 'title' => lang('Pages.privacy.title')]) ?>
+        <h1><?= esc(lang('Pages.privacy.title')) ?></h1>
+    </div>
 </section>
 
 <section class="section">

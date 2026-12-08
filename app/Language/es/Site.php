@@ -17,6 +17,7 @@ return [
         'close'     => 'Cerrar menú',
         'label'     => 'Principal',
     ],
+    'breadcrumb' => 'Ruta de navegación',
     'lang' => [
         'label'  => 'Idioma',
         'switch' => 'View in English',
