@@ -1,0 +1,86 @@
+<?php
+
+// Textos de cada página en inglés. Los títulos son EXACTAMENTE los del sitio original
+// ("<título> - Yucatan Dental") para no alterar lo que Google ya tiene indexado.
+
+return [
+    'home' => [
+        'title'       => 'Inicio',
+        'h1'          => 'Yucatan Dental: Dentists in Mérida, Mexico',
+        'description' => 'Yucatan Dental: dentists in the Centro Histórico of Mérida, Mexico. Implants, crowns, veneers, orthodontics and cleanings, with attention in English.',
+        'heroAlt'     => 'Patient smile after dental treatment',
+        'intro1'      => '<strong class="accent">Yucatan Dental</strong> is a small professional dental practice located in the Centro Historico of Merida, Mexico. Jesús Manuel Sánchez Ruz and Claudia C. Flota Gallareta together provide general dentistry, orthodontic services and some surgical procedures. When more specialized procedures are called for, Dr. Ruz calls upon his network of highly qualified specialists who come to his office for treatment. As a patient, you only need to go to one office and continue under the care of Dr. Jesús Ruz for all your dental needs.',
+        'intro2Alt'   => 'Dentist treating a patient at Yucatan Dental',
+        'intro2'      => 'Yucatan Dental’s mission is to provide integrated services with specialists who adhere to the highest standards, to improve the aesthetics and oral health of our patients, increasing their self-confidence in a friendly Yucatan environment. We make friends around the world and continue to be recommended because of the quality of our work and the difference we make in the lives of the patients that we treat.',
+        'f1Title'     => 'Oral Hygiene Experts',
+        'f1Text'      => 'We take care of your smile, let us assist you',
+        'f2Title'     => 'Highest standard',
+        'f2Text'      => 'We use the best technologies for the care of your teeth',
+        'f3Title'     => 'Attention in English',
+        'f3Text'      => "Don't worry about the language, we provide personalized attention in English",
+        'dedicated'   => 'Fully dedicated to your dental health',
+        'dedicatedText' => 'Yucatan Dental provides a host of dental services, including Aesthetic and Prosthetic dentistry, Implantology, Orthodontics and integrated dental disciplines with a high standard of care and the assistance of qualified specialists. We use dental software to track our patient records, and digital X-Ray technology. We use technology from Nobel Biocare and Ivoclar Vivadent for prostheses. For dental implants, we use products from Nobel Biocare, 3i and Straumann.',
+        'video'       => 'Watch our video on YouTube',
+        'eyebrow'     => 'Our dear clients',
+        'say'         => 'What People Say',
+        'sayText'     => 'Our clients visit us from countries around the world, though the majority of them come from the United States, Canada and Mexico.',
+        'ask'         => 'Ask about your requirements',
+        'teamAlt'     => 'The Yucatan Dental team',
+    ],
+    'services' => [
+        'title'       => 'Our Services',
+        'description' => 'Dental services and approximate prices in Mexican pesos at Yucatan Dental, Mérida: crowns, veneers, implants, root canals, cleanings, whitening and more.',
+        'offer'       => 'What we offer',
+        'offer1'      => 'Yucatan Dental provides a host of dental services, including Aesthetic and Prosthetic dentistry, Implantology, Orthodontics and integrated dental disciplines with a high standard of care and the assistance of qualified specialists.',
+        'offer2'      => 'We use dental software to track our patient records, and digital X-Ray technology. We use technology from Nobel Biocare and Ivoclar Vivadent for prostheses. For dental implants, we use products from Nobel Biocare, 3i and Straumann.',
+        'imgAlt'      => 'Dental treatment',
+        'list'        => 'Services',
+        'listText'    => 'The following is a list of some of the services that we provide and approximate prices for those services. Some prices depend on the situation and the patient. Prices are in Mexican pesos (MXN).',
+        'cost'        => 'Cost',
+        'duration'    => 'Typical duration',
+        'note'        => 'Note:',
+    ],
+    'faq' => [
+        'title'       => 'FAQ Page',
+        'description' => 'Frequently asked questions about dental treatment at Yucatan Dental in Mérida: pain, hygiene, length of stay, payment methods and dental implants.',
+        'eyebrow'     => 'Dental practice',
+        'heading'     => 'Frequently asked questions',
+        'imgAlt'      => 'Smiling patient',
+    ],
+    'about' => [
+        'title'       => 'About Us',
+        'description' => 'Meet the dentists of Yucatan Dental in Mérida: Dr. Jesús Sánchez, Dra. Claudia Flota and Dra. Mar Cabrera, specialists trained at UADY and UNAM.',
+        'specialty'   => 'Specialty:',
+    ],
+    'tourist' => [
+        'title'       => 'Dental Tourist',
+        'description' => 'Get your teeth fixed in Mérida and enjoy Yucatán: Chichén Itzá, Celestún, Progreso, haciendas and recommended hotels near Yucatan Dental.',
+        'eyebrow'     => 'Dental Tourist',
+        'heading'     => 'Come Fix Your Teeth and Enjoy Yucatan',
+    ],
+    'locations' => [
+        'title'       => 'Our Locations',
+        'description' => 'Yucatan Dental is in downtown Mérida, Calle 53 #518-B, one block east of the Merida English Library and five blocks from the Plaza Grande.',
+        'map'         => 'Map',
+        'receptionAlt' => 'Yucatan Dental reception',
+        'facadeAlt'   => 'Front of the Yucatan Dental office',
+        'heading'     => 'Our location:',
+        'text'        => 'We are located one block east of the Merida English Library and just five blocks from the Plaza Grande in the center of downtown Merida. Parking is across the street in the lot, or on the street.',
+        'downtown'    => 'Downtown Mérida',
+    ],
+    'contact' => [
+        'title'       => 'Contact Us',
+        'description' => 'Request an appointment or ask about a treatment at Yucatan Dental in Mérida, Mexico. We answer personally, in English or Spanish.',
+        'eyebrow'     => 'Get in touch',
+        'heading'     => 'Request an Appointment',
+        'text'        => 'Yucatan Dental will take good care of you and your dental needs. We welcome your questions, which we will answer as quickly and thoroughly as possible so that you can make your decisions.',
+        'imgAlt'      => 'Yucatan Dental reception',
+    ],
+    'privacy' => [
+        'title'       => 'Privacy Notice',
+        'description' => 'Privacy Notice of Yucatan Dental: how we use and protect the personal data you share with us.',
+    ],
+    'notFound' => [
+        'title' => 'Page not found',
+    ],
+];

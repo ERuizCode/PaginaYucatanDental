@@ -1,0 +1,62 @@
+<?php
+
+/**
+ * Funciones de apoyo para las vistas del sitio.
+ */
+
+if (! function_exists('page_url')) {
+    /**
+     * URL interna de una página, siempre con diagonal final como en el sitio original
+     * (ej. /our-services/), para no crear direcciones nuevas a ojos de los buscadores.
+     */
+    function page_url(string $path = ''): string
+    {
+        $path = trim($path, '/');
+
+        return $path === '' ? base_url('/') : base_url($path . '/');
+    }
+}
+
+if (! function_exists('canonical_url')) {
+    /**
+     * URL canónica pública (dominio real, https, con diagonal final) de la página actual o de una ruta dada.
+     */
+    function canonical_url(?string $path = null): string
+    {
+        $path ??= uri_string();
+        $path = trim($path, '/');
+
+        return rtrim(config('Clinic')->siteUrl, '/') . '/' . ($path === '' ? '' : $path . '/');
+    }
+}
+
+if (! function_exists('asset')) {
+    /**
+     * URL de un archivo de public/ con su fecha de modificación como versión,
+     * para que el navegador pueda guardarlo en caché un año y aun así reciba los cambios.
+     */
+    function asset(string $path): string
+    {
+        $path = ltrim($path, '/');
+        $file = FCPATH . $path;
+
+        return base_url($path) . (is_file($file) ? '?v=' . filemtime($file) : '');
+    }
+}
+
+if (! function_exists('json_ld')) {
+    /**
+     * JSON seguro para incrustar en <script type="application/ld+json"> (no puede cerrar la etiqueta).
+     */
+    function json_ld(array $data): string
+    {
+        return json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_THROW_ON_ERROR);
+    }
+}
+
+if (! function_exists('current_locale')) {
+    function current_locale(): string
+    {
+        return service('request')->getLocale();
+    }
+}

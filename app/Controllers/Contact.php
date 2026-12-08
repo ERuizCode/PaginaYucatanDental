@@ -18,16 +18,22 @@ class Contact extends BaseController
     {
         // Campo trampa: si un bot lo llena, fingimos éxito sin hacer nada.
         if ($this->request->getPost('website')) {
-            return redirect()->to('contact-us')->with('success', 'Thank you! We will contact you soon.');
+            return redirect()->to(page_url('contact-us'))->with('success', lang('Site.form.success'));
         }
 
         $rules = [
             // Sin saltos de línea: el nombre va en el asunto del correo (evita inyección de cabeceras).
-            'first_name' => ['label' => 'First Name', 'rules' => 'required|max_length[60]|regex_match[/^[^\r\n]+$/]'],
-            'last_name'  => ['label' => 'Last Name', 'rules' => 'required|max_length[60]|regex_match[/^[^\r\n]+$/]'],
-            'email'      => ['label' => 'E-mail Address', 'rules' => 'required|valid_email|max_length[120]'],
-            'phone'      => ['label' => 'Phone Number', 'rules' => 'permit_empty|max_length[30]|regex_match[/^[0-9+()\-\s.]+$/]'],
-            'message'    => ['label' => 'Message', 'rules' => 'required|min_length[10]|max_length[3000]'],
+            'first_name' => ['label' => lang('Site.form.firstName'), 'rules' => 'required|max_length[60]|regex_match[/^[^\r\n]+$/]'],
+            'last_name'  => ['label' => lang('Site.form.lastName'), 'rules' => 'required|max_length[60]|regex_match[/^[^\r\n]+$/]'],
+            'email'      => ['label' => lang('Site.form.email'), 'rules' => 'required|valid_email|max_length[120]'],
+            'phone'      => ['label' => lang('Site.form.phone'), 'rules' => 'permit_empty|max_length[30]|regex_match[/^[0-9+()\-\s.]+$/]'],
+            'message'    => ['label' => lang('Site.form.message'), 'rules' => 'required|min_length[10]|max_length[3000]'],
+            // Consentimiento del Aviso de Privacidad (LFPDPPP): obligatorio para enviar.
+            'privacy' => [
+                'label'  => lang('Site.form.consentLink'),
+                'rules'  => 'required|in_list[1]',
+                'errors' => ['required' => lang('Site.form.consentError'), 'in_list' => lang('Site.form.consentError')],
+            ],
         ];
 
         if (! $this->validate($rules)) {
@@ -38,10 +44,10 @@ class Contact extends BaseController
 
         if (! $this->sendEmail($data)) {
             return redirect()->back()->withInput()
-                ->with('error', 'We could not send your request right now. Please email us directly.');
+                ->with('error', lang('Site.form.sendError'));
         }
 
-        return redirect()->to('contact-us')->with('success', 'Thank you! Your request was sent. We will contact you soon.');
+        return redirect()->to(page_url('contact-us'))->with('success', lang('Site.form.success'));
     }
 
     /**
@@ -60,10 +66,11 @@ class Contact extends BaseController
 
         $name = $data['first_name'] . ' ' . $data['last_name'];
         $body = sprintf(
-            "New appointment request from the website\n\nName: %s\nE-mail: %s\nPhone: %s\n\nMessage:\n%s\n",
+            "New appointment request from the website\n\nName: %s\nE-mail: %s\nPhone: %s\nLanguage: %s\nPrivacy notice accepted: yes\n\nMessage:\n%s\n",
             $name,
             $data['email'],
             $data['phone'] ?: '-',
+            strtoupper(current_locale()),
             $data['message'],
         );
 

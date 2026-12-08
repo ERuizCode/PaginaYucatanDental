@@ -1,13 +1,16 @@
 <?php
 $clinic  = config('Clinic');
+$locale  = current_locale();
 $current = trim(uri_string(), '/');
-$current = $current === '' ? '/' : $current;
+
+// Ruta a la que regresa el botón de idioma (la misma página, con su diagonal final).
+$return = $current === '' ? '/' : '/' . $current . '/';
 ?>
 <div class="topbar">
     <div class="container topbar__inner">
         <span class="topbar__item">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <?= esc($clinic->hoursShort) ?>
+            <?= esc(lang('Site.hoursShort')) ?>
         </span>
         <span class="topbar__group">
             <a class="topbar__item" href="tel:<?= esc($clinic->phoneLink, 'attr') ?>">
@@ -24,23 +27,32 @@ $current = $current === '' ? '/' : $current;
 
 <header class="site-header" id="site-header">
     <div class="container site-header__inner">
-        <a class="site-header__logo" href="<?= site_url('/') ?>">
+        <a class="site-header__logo" href="<?= page_url() ?>">
             <img src="<?= base_url('assets/img/logo.png') ?>" alt="<?= esc($clinic->name, 'attr') ?>" width="184" height="17">
         </a>
 
         <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false">
-            <span class="sr-only">Open menu</span>
+            <span class="sr-only"><?= lang('Site.menu.open') ?></span>
             <span class="nav-toggle__bar"></span>
         </button>
 
-        <nav class="main-nav" id="main-nav" aria-label="Main">
+        <nav class="main-nav" id="main-nav" aria-label="<?= esc(lang('Site.menu.label'), 'attr') ?>">
             <ul>
-                <?php foreach ($clinic->menu as $path => $label): ?>
+                <?php foreach ($clinic->menu as $path => $key): ?>
                     <li>
-                        <a href="<?= site_url($path) ?>"<?= $current === $path ? ' class="is-active" aria-current="page"' : '' ?>><?= esc($label) ?></a>
+                        <a href="<?= page_url($path) ?>"<?= $current === $path ? ' class="is-active" aria-current="page"' : '' ?>><?= esc(lang('Site.' . $key)) ?></a>
                     </li>
                 <?php endforeach ?>
             </ul>
+
+            <!-- Selector de idioma: la URL no cambia, el idioma se guarda en una cookie. -->
+            <form class="lang-switch" action="<?= page_url('language') ?>" method="post" aria-label="<?= esc(lang('Site.lang.label'), 'attr') ?>">
+                <?= csrf_field() ?>
+                <input type="hidden" name="return" value="<?= esc($return, 'attr') ?>">
+                <?php foreach ($clinic->languages as $code => [$short]): ?>
+                    <button type="submit" name="lang" value="<?= $code ?>" lang="<?= $code ?>" title="<?= esc(lang('Site.lang.' . $code), 'attr') ?>" <?= $code === $locale ? 'class="is-active" aria-pressed="true"' : 'aria-pressed="false"' ?>><?= $short ?></button>
+                <?php endforeach ?>
+            </form>
         </nav>
     </div>
 </header>

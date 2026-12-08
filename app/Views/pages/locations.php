@@ -2,31 +2,34 @@
 /**
  * @var CodeIgniter\View\View $this
  */
-$clinic = config('Clinic');
+$clinic  = config('Clinic');
+$address = $clinic->street . ', ' . $clinic->postalCode . ' ' . $clinic->city . ', ' . $clinic->region;
 ?>
 <?= $this->extend('layouts/main') ?>
 
-<?= $this->section('title') ?>Our Locations<?= $this->endSection() ?>
-<?= $this->section('description') ?>Yucatan Dental is in downtown Merida, one block east of the Merida English Library and five blocks from the Plaza Grande.<?= $this->endSection() ?>
+<?= $this->section('title') ?><?= lang('Pages.locations.title') ?><?= $this->endSection() ?>
+<?= $this->section('description') ?><?= lang('Pages.locations.description') ?><?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
 
+<h1 class="sr-only"><?= esc(lang('Site.menu.locations')) ?></h1>
+
 <section class="map">
-    <iframe src="<?= esc($clinic->mapEmbed, 'attr') ?>" title="Map: <?= esc($clinic->address, 'attr') ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <iframe src="<?= esc($clinic->mapEmbed, 'attr') ?>" title="<?= esc(lang('Pages.locations.map') . ': ' . $address, 'attr') ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </section>
 
 <section class="section">
     <div class="container grid-2 grid-2--center">
         <div class="gallery">
-            <img class="rounded" src="<?= base_url('assets/img/our-location.jpg') ?>" alt="Yucatan Dental reception" loading="lazy">
-            <img class="rounded" src="<?= base_url('assets/img/fachada.jpg') ?>" alt="Front of the Yucatan Dental office" loading="lazy">
+            <img class="rounded" src="<?= base_url('assets/img/our-location.webp') ?>" alt="<?= esc(lang('Pages.locations.receptionAlt'), 'attr') ?>" width="525" height="389" loading="lazy">
+            <img class="rounded" src="<?= base_url('assets/img/fachada.webp') ?>" alt="<?= esc(lang('Pages.locations.facadeAlt'), 'attr') ?>" width="525" height="389" loading="lazy">
         </div>
         <div>
             <header class="section-title">
-                <h2>Our location:</h2>
-                <p>We are located one block east of the Merida English Library and just five blocks from the Plaza Grande in the center of downtown Merida. Parking is across the street in the lot, or on the street.</p>
+                <h2><?= esc(lang('Pages.locations.heading')) ?></h2>
+                <p><?= esc(lang('Pages.locations.text')) ?></p>
             </header>
-            <h3 class="h5">Downtown Mérida</h3>
+            <h3 class="h5"><?= esc(lang('Pages.locations.downtown')) ?></h3>
             <ul class="contact-list contact-list--icons">
                 <li>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
@@ -38,7 +41,7 @@ $clinic = config('Clinic');
                 </li>
                 <li>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                    <?= esc($clinic->address) ?>
+                    <?= esc($address) ?>
                 </li>
             </ul>
         </div>

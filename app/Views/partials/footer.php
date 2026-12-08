@@ -2,36 +2,42 @@
 <footer class="site-footer">
     <div class="container site-footer__grid">
         <div>
-            <img src="<?= base_url('assets/img/logo-white.png') ?>" alt="<?= esc($clinic->name, 'attr') ?>" width="184" height="17" class="site-footer__logo">
-            <p><?= esc($clinic->mission) ?></p>
+            <img src="<?= base_url('assets/img/logo-white.png') ?>" alt="<?= esc($clinic->name, 'attr') ?>" width="184" height="17" class="site-footer__logo" loading="lazy">
+            <p><?= esc(lang('Site.footer.mission')) ?></p>
         </div>
 
         <div>
-            <h5>Work Hours</h5>
+            <h2 class="h5"><?= lang('Site.footer.hours') ?></h2>
             <dl class="hours">
                 <?php foreach ($clinic->hours as $day => $time): ?>
-                    <div><dt><?= esc($day) ?></dt><dd><?= esc($time) ?></dd></div>
+                    <div>
+                        <dt><?= esc(lang('Site.days.' . $day)) ?></dt>
+                        <dd><?= $time === null ? lang('Site.days.closed') : esc($time[0] . ' - ' . $time[1]) ?></dd>
+                    </div>
                 <?php endforeach ?>
             </dl>
         </div>
 
         <div>
-            <h5>Contact Info</h5>
+            <h2 class="h5"><?= lang('Site.footer.contact') ?></h2>
             <ul class="contact-list">
                 <li><a href="tel:<?= esc($clinic->phoneLink, 'attr') ?>"><?= esc($clinic->phone) ?></a></li>
                 <li><a href="mailto:<?= esc($clinic->email, 'attr') ?>"><?= esc($clinic->email) ?></a></li>
-                <li><?= esc($clinic->address) ?></li>
+                <li><?= esc($clinic->street . ', ' . $clinic->postalCode . ' ' . $clinic->city . ', ' . $clinic->region) ?></li>
             </ul>
         </div>
 
         <div>
-            <h5>Our Location</h5>
-            <a href="<?= site_url('our-locations') ?>">
-                <img src="<?= base_url('assets/img/location-yucatan-dental.jpg') ?>" alt="Map of Yucatan Dental location" loading="lazy" class="site-footer__map">
+            <h2 class="h5"><?= lang('Site.footer.location') ?></h2>
+            <a href="<?= page_url('our-locations') ?>">
+                <img src="<?= base_url('assets/img/location-yucatan-dental.webp') ?>" alt="<?= esc(lang('Site.footer.mapAlt'), 'attr') ?>" width="560" height="330" loading="lazy" class="site-footer__map">
             </a>
         </div>
     </div>
     <div class="site-footer__bottom">
-        <div class="container">© <?= date('Y') ?> <?= esc($clinic->name) ?>. All rights reserved.</div>
+        <div class="container site-footer__bottom-inner">
+            <span>© <?= date('Y') ?> <?= esc($clinic->name) ?>. <?= lang('Site.footer.rights') ?></span>
+            <a href="<?= page_url('privacy-notice') ?>"><?= lang('Site.menu.privacy') ?></a>
+        </div>
     </div>
 </footer>

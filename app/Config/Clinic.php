@@ -5,55 +5,72 @@ namespace Config;
 use CodeIgniter\Config\BaseConfig;
 
 /**
- * Datos generales del consultorio: se usan en el encabezado, el pie de página y la página de ubicación.
+ * Datos generales del consultorio: se usan en el encabezado, el pie de página,
+ * la página de ubicación y los datos estructurados para buscadores.
  */
 class Clinic extends BaseConfig
 {
     public string $name = 'Yucatan Dental';
+
+    /**
+     * Dominio público del sitio. Las URLs canónicas, Open Graph y el sitemap usan siempre
+     * este dominio (aunque se navegue en local), para que coincidan con las que Google ya tiene indexadas.
+     */
+    public string $siteUrl = 'https://yucatandental.com/';
 
     public string $phone        = '+52 999 924 9895';
     public string $phoneLink    = '+529999249895';
     public string $email        = 'info@yucatandental.com';
     public string $contactEmail = 'yucatandental@gmail.com';
 
-    public string $address = 'Calle 53 #518-B Colonia Centro, Mérida, Yucatán';
+    public string $street     = 'Calle 53 #518-B, Colonia Centro';
+    public string $city       = 'Mérida';
+    public string $region     = 'Yucatán';
+    public string $postalCode = '97000';
+    public string $country    = 'MX';
 
     public string $mapEmbed = 'https://maps.google.com/maps?q=Calle%2053%20518-B%2C%20Parque%20Santa%20Lucia%2C%20Centro%2C%2097000%20M%C3%A9rida%2C%20Yuc.&t=m&z=17&output=embed&iwloc=near';
 
-    public string $mission = 'Yucatan Dental’s mission is to provide integrated services with specialists who adhere to the highest standards, to improve the aesthetics and oral health of our patients.';
-
     public string $videoUrl = 'https://www.youtube.com/watch?v=TMr6HTA_t8Y';
 
-    /** Resumen corto para la barra superior. */
-    public string $hoursShort = 'Mon - Fri 9:00-17:00, Sat 10:00-13:00';
-
     /**
-     * Horario de atención.
+     * Horario: día (en inglés, clave para traducir y para schema.org) => [abre, cierra] en 24 h, o null si cierra.
      *
-     * @var array<string, string>
+     * @var array<string, list<string>|null>
      */
     public array $hours = [
-        'Monday'    => '9AM-5PM',
-        'Tuesday'   => '9AM-5PM',
-        'Wednesday' => '9AM-5PM',
-        'Thursday'  => '9AM-5PM',
-        'Friday'    => '9AM-5PM',
-        'Saturday'  => '10AM-1PM',
-        'Sunday'    => 'CLOSED',
+        'Monday'    => ['09:00', '17:00'],
+        'Tuesday'   => ['09:00', '17:00'],
+        'Wednesday' => ['09:00', '17:00'],
+        'Thursday'  => ['09:00', '17:00'],
+        'Friday'    => ['09:00', '17:00'],
+        'Saturday'  => ['10:00', '13:00'],
+        'Sunday'    => null,
     ];
 
     /**
-     * Menú principal: ruta => texto.
+     * Menú principal: ruta (sin diagonales) => clave de traducción en app/Language/{idioma}/Site.php.
+     * Las rutas son las mismas del sitio original.
      *
      * @var array<string, string>
      */
     public array $menu = [
-        '/'              => 'Home',
-        'our-services'   => 'Our Services',
-        'faq-page'       => 'FAQ',
-        'about-us'       => 'About Us',
-        'dental-tourist' => 'Dental Tourist',
-        'our-locations'  => 'Our Location',
-        'contact-us'     => 'Contact Us',
+        ''               => 'menu.home',
+        'our-services'   => 'menu.services',
+        'faq-page'       => 'menu.faq',
+        'about-us'       => 'menu.about',
+        'dental-tourist' => 'menu.tourist',
+        'our-locations'  => 'menu.locations',
+        'contact-us'     => 'menu.contact',
+    ];
+
+    /**
+     * Idiomas disponibles: código => [nombre corto, locale de Open Graph].
+     *
+     * @var array<string, list<string>>
+     */
+    public array $languages = [
+        'en' => ['EN', 'en_US'],
+        'es' => ['ES', 'es_MX'],
     ];
 }

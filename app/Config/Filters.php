@@ -34,6 +34,9 @@ class Filters extends BaseFilters
         'forcehttps'    => ForceHTTPS::class,
         'pagecache'     => PageCache::class,
         'performance'   => PerformanceMetrics::class,
+        'locale'        => \App\Filters\Locale::class,
+        'security'      => \App\Filters\SecurityHeaders::class,
+        'throttle'      => \App\Filters\Throttle::class,
     ];
 
     /**
@@ -52,9 +55,12 @@ class Filters extends BaseFilters
     public array $required = [
         'before' => [
             'forcehttps', // Force Global Secure Requests
+            'locale',     // Idioma de la visita (también en la página 404)
             'pagecache',  // Web Page Caching
         ],
         'after' => [
+            'locale',      // Vary / Content-Language
+            'security',    // Cabeceras de seguridad (también en la página 404)
             'pagecache',   // Web Page Caching
             'performance', // Performance Metrics
             'toolbar',     // Debug Toolbar
@@ -74,11 +80,10 @@ class Filters extends BaseFilters
         'before' => [
             // 'honeypot',
             'csrf',
-            // 'invalidchars',
+            'invalidchars',
         ],
         'after' => [
             // 'honeypot',
-            // 'secureheaders',
         ],
     ];
 

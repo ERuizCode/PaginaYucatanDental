@@ -1,5 +1,23 @@
 /* Yucatan Dental: estilos del sitio (colores y tipografías del sitio original) */
 
+/* Tipografías alojadas en el propio sitio (sin Google Fonts: más rápido y sin enviar datos a terceros). */
+@font-face {
+    font-family: "Catamaran";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../fonts/catamaran-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 300 800;
+    font-display: swap;
+    src: url("../fonts/opensans-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
     --navy: #1e2d78;
     --navy-dark: #16215c;
@@ -32,7 +50,7 @@ img { max-width: 100%; height: auto; display: block; }
 a { color: var(--navy); }
 a:hover { color: var(--orange); }
 
-h1, h2, h3, h4, h5, h6, .h2, .h5 {
+h1, h2, h3, h4, h5, h6, .h2, .h3, .h4, .h5 {
     font-family: var(--font-head);
     color: var(--navy);
     line-height: 1.2;
@@ -40,8 +58,8 @@ h1, h2, h3, h4, h5, h6, .h2, .h5 {
 }
 h1 { font-size: clamp(34px, 4.5vw, 52px); }
 h2, .h2 { font-size: clamp(30px, 3.6vw, 42px); }
-h3 { font-size: clamp(24px, 2.6vw, 32px); }
-h4 { font-size: 22px; }
+h3, .h3 { font-size: clamp(24px, 2.6vw, 32px); }
+h4, .h4 { font-size: 22px; }
 h5, .h5 { font-size: 19px; }
 p { margin: 0 0 1em; }
 
@@ -115,8 +133,10 @@ p { margin: 0 0 1em; }
 }
 .site-header.is-stuck { box-shadow: 0 6px 20px rgba(30, 45, 120, .08); }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; min-height: 84px; }
+.site-header__logo { flex: none; margin-right: 24px; }
 .site-header__logo img { width: 184px; }
 
+.main-nav { display: flex; align-items: center; gap: 30px; }
 .main-nav ul { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; }
 .main-nav a {
     font-family: var(--font-head);
@@ -128,6 +148,7 @@ p { margin: 0 0 1em; }
     color: var(--navy);
     padding: 6px 0;
     border-bottom: 2px solid transparent;
+    white-space: nowrap;
 }
 .main-nav a:hover, .main-nav a.is-active { color: var(--orange); border-color: var(--orange); }
 
@@ -160,12 +181,12 @@ p { margin: 0 0 1em; }
 .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .feature { display: flex; gap: 20px; align-items: flex-start; }
 .feature img { width: 64px; flex: none; }
-.feature h5 { margin-bottom: 4px; }
+.feature .h5 { margin-bottom: 4px; }
 .feature p { margin: 0; color: var(--muted); }
 
 .dedicated { display: grid; grid-template-columns: 1fr 1fr; background: var(--soft); }
 .dedicated__text { padding: 100px max(40px, calc((100vw - var(--container)) / 2)); padding-right: 60px; }
-.dedicated__media { position: relative; min-height: 460px; background: center / cover no-repeat; }
+.dedicated__media { position: relative; min-height: 460px; background: var(--navy) center / cover no-repeat; }
 .signature { width: 160px; margin-top: 20px; }
 .signature__name { font-family: var(--font-head); color: var(--navy); font-weight: 700; margin-top: 6px; }
 
@@ -216,14 +237,14 @@ p { margin: 0 0 1em; }
 
 .cta { background: var(--navy); color: #dfe4ff; padding: 60px 0; }
 .cta__inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
-.cta h3 { color: var(--white); margin-bottom: 6px; }
-.cta h3 span { color: var(--orange); }
+.cta .h3 { color: var(--white); margin-bottom: 6px; }
+.cta .h3 span { color: var(--orange); }
 .cta p { margin: 0; }
 
 .ask { display: grid; grid-template-columns: 1.4fr 1fr; }
 .ask__media { min-height: 420px; background: center / cover no-repeat; }
 .ask__text { display: flex; flex-direction: column; justify-content: center; padding: 60px; }
-.ask__text h3 { color: #d90b49; }
+.ask__text .h3 { color: #d90b49; }
 .ask__text a { font-size: 18px; }
 
 /* ---------- Servicios ---------- */
@@ -319,7 +340,7 @@ p { margin: 0 0 1em; }
 /* ---------- Pie de página ---------- */
 .site-footer { background: var(--navy-dark); color: #b9c1ea; font-size: 14px; }
 .site-footer__grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 40px; padding: 70px 0 50px; }
-.site-footer h5 { color: var(--white); margin-bottom: 18px; }
+.site-footer .h5 { color: var(--white); margin-bottom: 18px; }
 .site-footer a { color: #dfe4ff; text-decoration: none; }
 .site-footer a:hover { color: var(--orange); }
 .site-footer__logo { width: 184px; margin-bottom: 20px; }
@@ -330,13 +351,16 @@ p { margin: 0 0 1em; }
 .site-footer__bottom { border-top: 1px solid rgba(255, 255, 255, .1); padding: 18px 0; font-size: 13px; }
 
 /* ---------- Responsivo ---------- */
+@media (max-width: 1240px) {
+    .main-nav, .main-nav ul { gap: 18px; }
+    .main-nav a { font-size: 13px; letter-spacing: .06em; }
+}
+
 @media (max-width: 1100px) {
-    .main-nav ul { gap: 18px; }
-    .main-nav a { font-size: 13px; }
     .site-footer__grid { grid-template-columns: 1fr 1fr; }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1020px) {
     .nav-toggle { display: block; }
     .main-nav {
         position: absolute; left: 0; right: 0; top: 100%;
@@ -345,6 +369,7 @@ p { margin: 0 0 1em; }
         display: none;
     }
     .is-open .main-nav { display: block; }
+    .lang-switch { margin: 0 20px 20px; }
     .main-nav ul { flex-direction: column; gap: 0; padding: 10px 20px 20px; }
     .main-nav a { display: block; padding: 12px 0; border: 0; }
 
@@ -368,3 +393,35 @@ p { margin: 0 0 1em; }
     .slider { padding: 0; }
     .slider__btn { display: none; }
 }
+
+/* ---------- Mejoras: imágenes de fondo (antes estaban en style="", bloqueado por la CSP) ---------- */
+.bg-services { background-image: url("../img/services-self.webp"); }
+.bg-tourist { background-image: url("../img/turismo-medicomerida.webp"); }
+.bg-dedicated { background-image: url("../img/consultorio-equipo.webp"); }
+.bg-ask { background-image: url("../img/equipo.webp"); }
+
+/* ---------- Selector de idioma ---------- */
+.lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; flex: none; }
+.lang-switch button {
+    font: 700 13px/1 var(--font-head); letter-spacing: .08em;
+    background: none; border: 0; border-radius: 999px; padding: 7px 11px;
+    color: var(--navy); cursor: pointer;
+}
+.lang-switch button:hover { color: var(--orange); }
+.lang-switch button.is-active { background: var(--navy); color: var(--white); }
+
+/* ---------- Accesibilidad ---------- */
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--navy); color: var(--white); padding: 10px 16px; border-radius: 6px; }
+.skip-link:focus { top: 12px; color: var(--white); }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+/* ---------- Formulario: consentimiento ---------- */
+.form__check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.form__check input { margin-top: 5px; width: 18px; height: 18px; flex: none; accent-color: var(--orange); }
+
+/* ---------- Varios ---------- */
+.testimonial__note { display: block; font-family: var(--font-body); font-weight: 400; font-size: 12px; color: var(--muted); }
+.site-footer__bottom-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.prose h2 { font-size: 24px; margin-top: 1.6em; }
+.not-found { text-align: center; }
+.not-found__code { font: 800 120px/1 var(--font-head); color: var(--orange); margin: 0 0 10px; }

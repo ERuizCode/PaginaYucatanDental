@@ -7,56 +7,49 @@ $clinic = config('Clinic');
 ?>
 <?= $this->extend('layouts/main') ?>
 
+<?= $this->section('title') ?><?= lang('Pages.home.title') ?><?= $this->endSection() ?>
+<?= $this->section('description') ?><?= lang('Pages.home.description') ?><?= $this->endSection() ?>
+
 <?= $this->section('content') ?>
+
+<h1 class="sr-only"><?= esc(lang('Pages.home.h1')) ?></h1>
 
 <section class="section">
     <div class="container grid-2 intro">
         <article>
-            <img class="rounded" src="<?= base_url('assets/img/sonrisa.jpg') ?>" alt="Patient smile after dental treatment" width="1300" height="650">
-            <p><strong class="accent">Yucatan Dental</strong> is a small professional dental practice located in the Centro Historico of Merida, Mexico. Jesús Manuel Sánchez Ruz and Claudia C. Flota Gallareta together provide general dentistry, orthodontic services and some surgical procedures. When more specialized procedures are called for, Dr. Ruz calls upon his network of highly qualified specialists who come to his office for treatment. As a patient, you only need to go to one office and continue under the care of Dr. Jesús Ruz for all your dental needs.</p>
+            <img class="rounded" src="<?= base_url('assets/img/sonrisa.webp') ?>" alt="<?= esc(lang('Pages.home.heroAlt'), 'attr') ?>" width="1200" height="900" fetchpriority="high">
+            <p><?= lang('Pages.home.intro1') /* contiene <strong> propio */ ?></p>
         </article>
         <article>
-            <img class="rounded" src="<?= base_url('assets/img/consultorio-yucatan-dental1.jpg') ?>" alt="Dentist treating a patient at Yucatan Dental" width="800" height="493">
-            <p>Yucatan Dental’s mission is to provide integrated services with specialists who adhere to the highest standards, to improve the aesthetics and oral health of our patients, increasing their patients’ self confidence in a friendly Yucatan environment. We make friends around the world and continue to be recommended because of the quality of our work and the difference we make in the lives of the patients that we treat.</p>
+            <img class="rounded" src="<?= base_url('assets/img/consultorio-yucatan-dental1.webp') ?>" alt="<?= esc(lang('Pages.home.intro2Alt'), 'attr') ?>" width="800" height="493">
+            <p><?= esc(lang('Pages.home.intro2')) ?></p>
         </article>
     </div>
 </section>
 
 <section class="section section--tight">
     <div class="container features">
-        <div class="feature">
-            <img src="<?= base_url('assets/img/icon-higiene.png') ?>" alt="" width="64" height="61">
-            <div>
-                <h5>Oral Hygiene Experts</h5>
-                <p>We take care of your smile, let us assist you</p>
+        <?php foreach ([['icon-higiene', 97, 92, 'f1'], ['icon-estandar', 97, 94, 'f2'], ['icon-ingles', 97, 85, 'f3']] as [$icon, $w, $h, $key]): ?>
+            <div class="feature">
+                <img src="<?= base_url('assets/img/' . $icon . '.webp') ?>" alt="" width="<?= $w ?>" height="<?= $h ?>" loading="lazy">
+                <div>
+                    <h2 class="h5"><?= esc(lang('Pages.home.' . $key . 'Title')) ?></h2>
+                    <p><?= esc(lang('Pages.home.' . $key . 'Text')) ?></p>
+                </div>
             </div>
-        </div>
-        <div class="feature">
-            <img src="<?= base_url('assets/img/icon-estandar.png') ?>" alt="" width="64" height="62">
-            <div>
-                <h5>Highest standard</h5>
-                <p>We use the best technologies for the care of your teeth</p>
-            </div>
-        </div>
-        <div class="feature">
-            <img src="<?= base_url('assets/img/icon-ingles.png') ?>" alt="" width="64" height="56">
-            <div>
-                <h5>Attention in English</h5>
-                <p>Don't worry about the language, we provide personalized attention in English</p>
-            </div>
-        </div>
+        <?php endforeach ?>
     </div>
 </section>
 
 <section class="dedicated">
     <div class="dedicated__text">
-        <h2>Fully dedicated to your dental health</h2>
-        <p>Yucatan Dental provides a host of dental services, including Aesthetic and Prosthetic dentistry, Implantology, Orthodontics and integrated dental disciplines with a high standard of care and the assistance of qualified specialists. We use dental software to track our patient records, and digital X-Ray technology. We use technology from Nobel Biocare and Ivoclar Vivodent for prostheses. For dental implants, we use products from Nobel Biocare, 3i and Straumann.</p>
-        <img class="signature" src="<?= base_url('assets/img/firma.png') ?>" alt="" loading="lazy">
+        <h2><?= esc(lang('Pages.home.dedicated')) ?></h2>
+        <p><?= esc(lang('Pages.home.dedicatedText')) ?></p>
+        <img class="signature" src="<?= base_url('assets/img/firma.webp') ?>" alt="" width="320" height="95" loading="lazy">
         <p class="signature__name">Jesús Manuel Sánchez Ruz</p>
     </div>
-    <div class="dedicated__media" style="background-image: url('<?= base_url('assets/img/consultorio-equipo.jpg') ?>')">
-        <a class="play" href="<?= esc($clinic->videoUrl, 'attr') ?>" target="_blank" rel="noopener" aria-label="Watch our video on YouTube">
+    <div class="dedicated__media bg-dedicated">
+        <a class="play" href="<?= esc($clinic->videoUrl, 'attr') ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= esc(lang('Pages.home.video'), 'attr') ?>">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         </a>
     </div>
@@ -65,9 +58,9 @@ $clinic = config('Clinic');
 <section class="section">
     <div class="container">
         <header class="section-title section-title--center">
-            <span class="eyebrow">Our dear clients</span>
-            <h2>What People Say</h2>
-            <p>Our clients visit us from countries around the world, though the majority of them come from the United States, Canada and Mexico.</p>
+            <span class="eyebrow"><?= esc(lang('Pages.home.eyebrow')) ?></span>
+            <h2><?= esc(lang('Pages.home.say')) ?></h2>
+            <p><?= esc(lang('Pages.home.sayText')) ?></p>
         </header>
         <?= $this->include('partials/testimonials') ?>
     </div>
@@ -76,9 +69,9 @@ $clinic = config('Clinic');
 <?= $this->include('partials/cta') ?>
 
 <section class="ask">
-    <div class="ask__media" style="background-image: url('<?= base_url('assets/img/equipo.jpg') ?>')" role="img" aria-label="The Yucatan Dental team"></div>
+    <div class="ask__media bg-ask" role="img" aria-label="<?= esc(lang('Pages.home.teamAlt'), 'attr') ?>"></div>
     <div class="ask__text">
-        <h3>Ask about your requirements</h3>
+        <h2 class="h3"><?= esc(lang('Pages.home.ask')) ?></h2>
         <a href="mailto:<?= esc($clinic->contactEmail, 'attr') ?>"><?= esc($clinic->contactEmail) ?></a>
     </div>
 </section>
