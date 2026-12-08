@@ -13,6 +13,7 @@ return [
         'contact'   => 'Contact Us',
         'privacy'   => 'Privacy Notice',
         'open'      => 'Open menu',
+        'close'     => 'Close menu',
         'label'     => 'Main',
     ],
     'lang' => [
@@ -49,6 +50,9 @@ return [
         'button' => 'Contact Us',
     ],
     'testimonials' => [
+        'region'     => 'Patient testimonials',
+        'pause'      => 'Pause automatic rotation',
+        'play'       => 'Resume automatic rotation',
         'prev'       => 'Previous testimonial',
         'next'       => 'Next testimonial',
         'translated' => '',
@@ -67,6 +71,8 @@ return [
         'sendError'    => 'We could not send your request right now. Please email us directly.',
         'tooMany'      => 'You have sent several requests in a short time. Please wait a few minutes and try again.',
         'consentError' => 'You must accept the Privacy Notice to send your request.',
+        'requiredHint' => 'Fields marked with * are required.',
+        'optional'     => '(optional)',
         // Pop-up windows (SweetAlert2)
         'successTitle' => 'Request sent!',
         'errorTitle'   => 'Could not send',
@@ -80,5 +86,6 @@ return [
         'text'  => 'Sorry, the page you are looking for does not exist or has been moved.',
         'home'  => 'Go to the home page',
     ],
-    'skip' => 'Skip to content',
+    'skip'   => 'Skip to content',
+    'newTab' => '(opens in a new tab)',
 ];

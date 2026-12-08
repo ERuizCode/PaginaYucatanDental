@@ -4,9 +4,37 @@
     const toggle = document.querySelector('.nav-toggle');
 
     if (toggle) {
-        toggle.addEventListener('click', () => {
-            const open = header.classList.toggle('is-open');
+        const label = toggle.querySelector('.sr-only');
+        const setMenu = (open, returnFocus = false) => {
+            header.classList.toggle('is-open', open);
             toggle.setAttribute('aria-expanded', String(open));
+            if (label) label.textContent = open ? toggle.dataset.labelClose : toggle.dataset.labelOpen;
+            if (!open && returnFocus) toggle.focus();
+        };
+        toggle.addEventListener('click', () => setMenu(!header.classList.contains('is-open')));
+        // Se cierra con Escape (y el foco vuelve al botón), al hacer clic fuera
+        // o al ensanchar la ventana hasta el menú completo.
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && header.classList.contains('is-open')) setMenu(false, true);
+        });
+        document.addEventListener('click', (e) => {
+            if (header.classList.contains('is-open') && !header.contains(e.target)) setMenu(false);
+        });
+        window.matchMedia('(min-width: 1101px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+    }
+
+    // Enlaces que abren otra pestaña: se avisa a los lectores de pantalla (WCAG, técnica G201).
+    const newTab = document.body.dataset.newTab;
+    if (newTab) {
+        document.querySelectorAll('a[target="_blank"]').forEach((a) => {
+            if (a.hasAttribute('aria-label')) {
+                a.setAttribute('aria-label', a.getAttribute('aria-label') + ' ' + newTab);
+            } else {
+                const note = document.createElement('span');
+                note.className = 'sr-only';
+                note.textContent = ' ' + newTab;
+                a.append(note);
+            }
         });
     }
 
@@ -94,15 +122,30 @@
         slider.querySelector('[data-slider-prev]').addEventListener('click', () => go(-1));
         slider.querySelector('[data-slider-next]').addEventListener('click', () => go(1));
 
-        // Avance automático, pausado mientras el usuario interactúa o si prefiere menos movimiento.
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            let timer = setInterval(() => go(1), 7000);
-            const stop = () => clearInterval(timer);
-            const start = () => { stop(); timer = setInterval(() => go(1), 7000); };
+        // Avance automático (no si el sistema pide menos movimiento). Se detiene mientras el mouse
+        // o el foco están dentro, al tocarlo en celular, y con el botón visible de pausa (WCAG 2.2.2).
+        const pause = slider.querySelector('[data-slider-pause]');
+        if (!calm && pause) {
+            let timer = null;
+            let userPaused = false;
+            const stop = () => { clearInterval(timer); timer = null; };
+            const start = () => { stop(); if (!userPaused) timer = setInterval(() => go(1), 7000); };
+            const setPaused = (paused) => {
+                userPaused = paused;
+                pause.setAttribute('aria-pressed', String(paused));
+                pause.querySelector('span').textContent = paused ? pause.dataset.labelPlay : pause.dataset.labelPause;
+                pause.querySelector('[data-icon-pause]').hidden = paused;
+                pause.querySelector('[data-icon-play]').hidden = !paused;
+                if (paused) stop();
+            };
+            pause.hidden = false;
+            pause.addEventListener('click', () => setPaused(!userPaused));
             slider.addEventListener('mouseenter', stop);
             slider.addEventListener('mouseleave', start);
             slider.addEventListener('focusin', stop);
             slider.addEventListener('focusout', start);
+            track.addEventListener('touchstart', () => setPaused(true), { passive: true });
+            start();
         }
     });
 })();

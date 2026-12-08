@@ -25,7 +25,7 @@
                 <p class="doctor__specialty">
                     <?= esc(lang('Pages.about.specialty')) ?> <?= esc($member['specialty']) ?>
                     <?php if ($member['specialty_es'] !== ''): ?>
-                        <br><em>(<?= esc($member['specialty_es']) ?>)</em>
+                        <br><em<?= current_locale() !== 'es' ? ' lang="es"' : '' ?>>(<?= esc($member['specialty_es']) ?>)</em>
                     <?php endif ?>
                 </p>
                 <?php if ($member['licenses']): ?>

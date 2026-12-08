@@ -99,12 +99,12 @@ $dentist = [
     <script type="application/ld+json"><?= json_ld($dentist) ?></script>
     <?= $head ?>
 </head>
-<body>
+<body data-new-tab="<?= esc(lang('Site.newTab'), 'attr') ?>">
     <a class="skip-link" href="#content"><?= lang('Site.skip') ?></a>
 
     <?= $this->include('partials/header') ?>
 
-    <main id="content">
+    <main id="content" tabindex="-1">
         <?= $this->renderSection('content') ?>
     </main>
 

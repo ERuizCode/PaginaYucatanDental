@@ -8,7 +8,8 @@ $translated = lang('Site.testimonials.translated');
 ?>
 <div class="slider" data-slider>
     <button class="slider__btn slider__btn--prev" type="button" data-slider-prev aria-label="<?= esc(lang('Site.testimonials.prev'), 'attr') ?>">‹</button>
-    <div class="slider__track" data-slider-track>
+    <!-- Región enfocable: con el teclado se puede desplazar con las flechas. -->
+    <div class="slider__track" data-slider-track tabindex="0" role="region" aria-label="<?= esc(lang('Site.testimonials.region'), 'attr') ?>">
         <?php foreach ($testimonials as $t): ?>
             <figure class="testimonial">
                 <h3 class="h4"><?= esc($t['title']) ?></h3>
@@ -21,4 +22,10 @@ $translated = lang('Site.testimonials.translated');
         <?php endforeach ?>
     </div>
     <button class="slider__btn slider__btn--next" type="button" data-slider-next aria-label="<?= esc(lang('Site.testimonials.next'), 'attr') ?>">›</button>
+    <!-- Pausa del avance automático (WCAG 2.2.2). main.js lo muestra solo si hay avance automático. -->
+    <button class="slider__pause" type="button" data-slider-pause hidden aria-pressed="false" data-label-pause="<?= esc(lang('Site.testimonials.pause'), 'attr') ?>" data-label-play="<?= esc(lang('Site.testimonials.play'), 'attr') ?>">
+        <svg viewBox="0 0 24 24" aria-hidden="true" data-icon-pause><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" data-icon-play hidden><path d="M8 5v14l11-7z"/></svg>
+        <span><?= esc(lang('Site.testimonials.pause')) ?></span>
+    </button>
 </div>

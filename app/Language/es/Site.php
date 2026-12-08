@@ -13,6 +13,7 @@ return [
         'contact'   => 'Contacto',
         'privacy'   => 'Aviso de Privacidad',
         'open'      => 'Abrir menú',
+        'close'     => 'Cerrar menú',
         'label'     => 'Principal',
     ],
     'lang' => [
@@ -49,6 +50,9 @@ return [
         'button' => 'Contáctenos',
     ],
     'testimonials' => [
+        'region'     => 'Testimonios de pacientes',
+        'pause'      => 'Pausar el avance automático',
+        'play'       => 'Reanudar el avance automático',
         'prev'       => 'Testimonio anterior',
         'next'       => 'Testimonio siguiente',
         'translated' => 'Traducido del inglés',
@@ -67,6 +71,8 @@ return [
         'sendError'    => 'No pudimos enviar su solicitud en este momento. Por favor, escríbanos directamente por correo.',
         'tooMany'      => 'Ha enviado varias solicitudes en poco tiempo. Espere unos minutos e inténtelo de nuevo.',
         'consentError' => 'Debe aceptar el Aviso de Privacidad para enviar su solicitud.',
+        'requiredHint' => 'Los campos marcados con * son obligatorios.',
+        'optional'     => '(opcional)',
         // Ventanas emergentes (SweetAlert2)
         'successTitle' => '¡Solicitud enviada!',
         'errorTitle'   => 'No se pudo enviar',
@@ -80,5 +86,6 @@ return [
         'text'  => 'Lo sentimos, la página que busca no existe o se cambió de lugar.',
         'home'  => 'Ir a la página de inicio',
     ],
-    'skip' => 'Saltar al contenido',
+    'skip'   => 'Saltar al contenido',
+    'newTab' => '(se abre en una pestaña nueva)',
 ];

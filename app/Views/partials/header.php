@@ -31,7 +31,7 @@ $return = $current === '' ? '/' : '/' . $current . '/';
             <img src="<?= base_url('assets/img/logo.png') ?>" alt="<?= esc($clinic->name, 'attr') ?>" width="184" height="17">
         </a>
 
-        <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false">
+        <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" data-label-open="<?= esc(lang('Site.menu.open'), 'attr') ?>" data-label-close="<?= esc(lang('Site.menu.close'), 'attr') ?>">
             <span class="sr-only"><?= lang('Site.menu.open') ?></span>
             <span class="nav-toggle__bar"></span>
         </button>

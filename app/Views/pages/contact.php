@@ -54,6 +54,7 @@ $error   = static fn (string $f): string => isset($errors[$f]) ? '<small class="
 
             <form class="form" action="<?= page_url('contact-us') ?>" method="post" novalidate data-sending-title="<?= esc(lang('Site.form.sendingTitle'), 'attr') ?>" data-sending-text="<?= esc(lang('Site.form.sendingText'), 'attr') ?>">
                 <?= csrf_field() ?>
+                <p class="form__hint"><?= esc(lang('Site.form.requiredHint')) ?></p>
                 <!-- Campo trampa contra spam: las personas no lo ven -->
                 <div class="form__hp" aria-hidden="true">
                     <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
@@ -63,7 +64,7 @@ $error   = static fn (string $f): string => isset($errors[$f]) ? '<small class="
                     <div class="form__row">
                         <?php foreach ($row as [$name, $label, $type, $autocomplete, $required]): ?>
                             <label class="form__field">
-                                <span><?= esc(lang('Site.form.' . $label)) ?></span>
+                                <span><?= esc(lang('Site.form.' . $label)) ?><?= $required ? ' <span class="form__req" aria-hidden="true">*</span>' : ' <span class="form__opt">' . esc(lang('Site.form.optional')) . '</span>' ?></span>
                                 <input type="<?= $type ?>" name="<?= $name ?>" value="<?= esc(old($name), 'attr') ?>" autocomplete="<?= $autocomplete ?>"<?= $required ? ' required' : '' ?><?= $invalid($name) ?>>
                                 <?= $error($name) ?>
                             </label>
@@ -72,14 +73,14 @@ $error   = static fn (string $f): string => isset($errors[$f]) ? '<small class="
                 <?php endforeach ?>
 
                 <label class="form__field">
-                    <span><?= esc(lang('Site.form.message')) ?></span>
+                    <span><?= esc(lang('Site.form.message')) ?> <span class="form__req" aria-hidden="true">*</span></span>
                     <textarea name="message" rows="5" required<?= $invalid('message') ?>><?= esc(old('message')) ?></textarea>
                     <?= $error('message') ?>
                 </label>
 
                 <label class="form__check">
                     <input type="checkbox" name="privacy" value="1" required<?= old('privacy') ? ' checked' : '' ?><?= $invalid('privacy') ?>>
-                    <span><?= lang('Site.form.consent', ['<a href="' . page_url('privacy-notice') . '" target="_blank">' . esc(lang('Site.form.consentLink')) . '</a>']) ?></span>
+                    <span><?= lang('Site.form.consent', ['<a href="' . page_url('privacy-notice') . '" target="_blank">' . esc(lang('Site.form.consentLink')) . '</a>']) ?> <span class="form__req" aria-hidden="true">*</span></span>
                 </label>
                 <?= $error('privacy') ?>
 
