@@ -191,6 +191,10 @@
         document.addEventListener('click', (e) => {
             if (!panel.hidden && !a11y.contains(e.target)) setOpen(false);
         });
+        // Si el foco del teclado sale del panel (Tab después de la última opción), se cierra.
+        a11y.addEventListener('focusout', (e) => {
+            if (!panel.hidden && e.relatedTarget && !a11y.contains(e.relatedTarget)) setOpen(false);
+        });
 
         a11y.querySelectorAll('[data-a11y-text]').forEach((b) => b.addEventListener('click', () => {
             prefs.text = Number(b.dataset.a11yText);

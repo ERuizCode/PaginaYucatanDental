@@ -103,6 +103,9 @@ $dentist = [
 <body data-new-tab="<?= esc(lang('Site.newTab'), 'attr') ?>">
     <a class="skip-link" href="#content"><?= lang('Site.skip') ?></a>
 
+    <?php /* Accesibilidad al inicio del orden del teclado (se ve fija abajo a la derecha). */ ?>
+    <?= $this->include('partials/a11y') ?>
+
     <?= $this->include('partials/header') ?>
 
     <main id="content" tabindex="-1">
@@ -114,8 +117,6 @@ $dentist = [
     <a class="wa-float" href="<?= esc(whatsapp_url(), 'attr') ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= esc(lang('Site.cta.whatsapp'), 'attr') ?>" title="<?= esc(lang('Site.cta.whatsapp'), 'attr') ?>">
         <?= view('partials/icon-whatsapp') ?>
     </a>
-
-    <?= $this->include('partials/a11y') ?>
 
     <script src="<?= asset('assets/js/main.js') ?>" defer></script>
 </body>
