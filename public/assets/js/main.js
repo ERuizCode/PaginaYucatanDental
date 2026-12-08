@@ -222,7 +222,7 @@
             content.normalize();
         };
 
-        const KEYS = ['contrast', 'links', 'motion', 'font', 'focus', 'spacing', 'wordstart'];
+        const KEYS = ['contrast', 'links', 'motion', 'font', 'dyslexic', 'focus', 'spacing', 'wordstart'];
         // Si el sistema ya pide "reducir movimiento" y el visitante no ha elegido nada,
         // la opción "Detener animaciones" aparece activada (refleja lo que ya ocurre).
         const systemCalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -285,6 +285,9 @@
         a11y.querySelectorAll('[data-a11y-toggle]').forEach((b) => b.addEventListener('click', () => {
             const key = b.dataset.a11yToggle;
             prefs[key] = !isOn(key);
+            // Las dos letras alternativas se excluyen: al activar una se apaga la otra.
+            if (prefs[key] && key === 'font') delete prefs.dyslexic;
+            if (prefs[key] && key === 'dyslexic') delete prefs.font;
             apply();
             if (key === 'motion' && prefs.motion) document.dispatchEvent(new CustomEvent('yd:stop-motion'));
         }));

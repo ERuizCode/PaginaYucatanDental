@@ -19,6 +19,22 @@
     src: url("../fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Letra para dislexia OpenDyslexic (opción del panel). Licencia SIL OFL 1.1 (opendyslexic-OFL.txt).
+   Solo se descarga si el visitante la activa. */
+@font-face {
+    font-family: "OpenDyslexic";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/opendyslexic-regular.woff2") format("woff2");
+}
+@font-face {
+    font-family: "OpenDyslexic";
+    font-style: normal;
+    font-weight: 600 800;
+    font-display: swap;
+    src: url("../fonts/opendyslexic-bold.woff2") format("woff2");
+}
 @font-face {
     font-family: "Open Sans";
     font-style: normal;
@@ -596,6 +612,9 @@ html.a11y-contrast .service, html.a11y-contrast .testimonial, html.a11y-contrast
 
 /* Letra de alta legibilidad en todo el sitio (textos y títulos). */
 html.a11y-font { --font-body: "Atkinson Hyperlegible Next", sans-serif; --font-head: "Atkinson Hyperlegible Next", sans-serif; }
+/* OpenDyslexic es más ancha y alta: se reduce un poco el tamaño para que el diseño no se desborde. */
+html.a11y-dyslexic { --font-body: "OpenDyslexic", sans-serif; --font-head: "OpenDyslexic", sans-serif; }
+html.a11y-dyslexic body { font-size-adjust: 0.48; }
 
 /* Foco del teclado resaltado: contorno naranja grueso con halo blanco (visible en cualquier fondo). */
 html.a11y-focus :focus-visible {
