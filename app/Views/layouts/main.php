@@ -110,6 +110,10 @@ $dentist = [
 
     <?= $this->include('partials/footer') ?>
 
+    <a class="wa-float" href="<?= esc(whatsapp_url(), 'attr') ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= esc(lang('Site.cta.whatsapp'), 'attr') ?>" title="<?= esc(lang('Site.cta.whatsapp'), 'attr') ?>">
+        <?= view('partials/icon-whatsapp') ?>
+    </a>
+
     <script src="<?= asset('assets/js/main.js') ?>" defer></script>
 </body>
 </html>

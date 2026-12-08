@@ -20,6 +20,8 @@ class Clinic extends BaseConfig
 
     public string $phone        = '+52 999 924 9895';
     public string $phoneLink    = '+529999249895';
+    /** WhatsApp en formato internacional sin "+" ni espacios (se usa en el enlace wa.me). PENDIENTE: confirmar número. */
+    public string $whatsapp     = '529999249895';
     public string $email        = 'info@yucatandental.com';
     public string $contactEmail = 'yucatandental@gmail.com';
 

@@ -53,6 +53,8 @@ $return = $current === '' ? '/' : '/' . $current . '/';
                     <button type="submit" name="lang" value="<?= $code ?>" lang="<?= $code ?>" title="<?= esc(lang('Site.lang.' . $code), 'attr') ?>" <?= $code === $locale ? 'class="is-active" aria-pressed="true"' : 'aria-pressed="false"' ?>><?= $short ?></button>
                 <?php endforeach ?>
             </form>
+
+            <a class="btn btn--sm main-nav__cta" href="<?= page_url('contact-us') ?>"><?= esc(lang('Site.cta.book')) ?></a>
         </nav>
     </div>
 </header>

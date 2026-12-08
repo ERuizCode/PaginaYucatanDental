@@ -54,6 +54,17 @@ if (! function_exists('json_ld')) {
     }
 }
 
+if (! function_exists('whatsapp_url')) {
+    /**
+     * Enlace de WhatsApp del consultorio con un mensaje inicial en el idioma de la visita.
+     * Es un enlace normal (no carga código de WhatsApp en la página).
+     */
+    function whatsapp_url(): string
+    {
+        return 'https://wa.me/' . config('Clinic')->whatsapp . '?text=' . rawurlencode(lang('Site.cta.whatsappMsg'));
+    }
+}
+
 if (! function_exists('current_locale')) {
     function current_locale(): string
     {

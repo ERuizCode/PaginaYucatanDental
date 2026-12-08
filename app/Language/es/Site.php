@@ -41,6 +41,9 @@ return [
         'rights'   => 'Todos los derechos reservados.',
     ],
     'cta' => [
+        'book' => 'Agendar cita',
+        'whatsapp' => 'Escríbanos por WhatsApp',
+        'whatsappMsg' => 'Hola, me gustaría información para agendar una cita.',
         'title'  => '¿Tiene alguna <span>pregunta?</span>',
         'text'   => 'Envíenosla con nuestro formulario de contacto y le responderemos personalmente.',
         'button' => 'Contáctenos',

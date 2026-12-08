@@ -12,32 +12,62 @@ $clinic = config('Clinic');
 
 <?= $this->section('content') ?>
 
-<h1 class="sr-only"><?= esc(lang('Pages.home.h1')) ?></h1>
-
-<section class="section">
-    <div class="container grid-2 intro">
-        <article>
-            <img class="rounded" src="<?= base_url('assets/img/sonrisa.webp') ?>" alt="<?= esc(lang('Pages.home.heroAlt'), 'attr') ?>" width="1200" height="900" fetchpriority="high">
-            <p><?= lang('Pages.home.intro1') /* contiene <strong> propio */ ?></p>
-        </article>
-        <article>
-            <img class="rounded" src="<?= base_url('assets/img/consultorio-yucatan-dental1.webp') ?>" alt="<?= esc(lang('Pages.home.intro2Alt'), 'attr') ?>" width="800" height="493">
-            <p><?= esc(lang('Pages.home.intro2')) ?></p>
-        </article>
+<section class="hero">
+    <div class="container hero__inner">
+        <div class="hero__text">
+            <span class="eyebrow"><?= esc(lang('Pages.home.heroEyebrow')) ?></span>
+            <h1><?= esc(lang('Pages.home.h1')) ?></h1>
+            <p class="hero__lead"><?= esc(lang('Pages.home.heroLead')) ?></p>
+            <div class="hero__actions">
+                <a class="btn" href="<?= page_url('contact-us') ?>"><?= esc(lang('Site.cta.book')) ?></a>
+                <a class="btn btn--outline" href="<?= esc(whatsapp_url(), 'attr') ?>" target="_blank" rel="noopener noreferrer">
+                    <?= view('partials/icon-whatsapp') ?>WhatsApp
+                </a>
+            </div>
+            <p class="hero__call">
+                <?= esc(lang('Pages.home.heroCall')) ?>
+                <a href="tel:<?= esc($clinic->phoneLink, 'attr') ?>"><?= esc($clinic->phone) ?></a>
+            </p>
+        </div>
+        <div class="hero__media">
+            <img src="<?= base_url('assets/img/equipo.webp') ?>" alt="<?= esc(lang('Pages.home.teamAlt'), 'attr') ?>" width="1400" height="803" fetchpriority="high">
+        </div>
     </div>
 </section>
 
-<section class="section section--tight">
-    <div class="container features">
-        <?php foreach ([['icon-higiene', 97, 92, 'f1'], ['icon-estandar', 97, 94, 'f2'], ['icon-ingles', 97, 85, 'f3']] as [$icon, $w, $h, $key]): ?>
-            <div class="feature">
-                <img src="<?= base_url('assets/img/' . $icon . '.webp') ?>" alt="" width="<?= $w ?>" height="<?= $h ?>" loading="lazy">
+<section class="trust">
+    <div class="container trust__grid">
+        <?php
+        // Íconos de línea propios (sin librerías externas).
+        $icons = [
+            't1' => '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',
+            't2' => '<path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+            't3' => '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+            't4' => '<path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/>',
+        ];
+        ?>
+        <?php foreach ($icons as $key => $path): ?>
+            <div class="trust__item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><?= $path ?></svg>
                 <div>
                     <h2 class="h5"><?= esc(lang('Pages.home.' . $key . 'Title')) ?></h2>
                     <p><?= esc(lang('Pages.home.' . $key . 'Text')) ?></p>
                 </div>
             </div>
         <?php endforeach ?>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container grid-2 intro">
+        <article>
+            <img class="rounded" src="<?= base_url('assets/img/sonrisa.webp') ?>" alt="<?= esc(lang('Pages.home.heroAlt'), 'attr') ?>" width="1200" height="900" loading="lazy">
+            <p><?= lang('Pages.home.intro1') /* contiene <strong> propio */ ?></p>
+        </article>
+        <article>
+            <img class="rounded" src="<?= base_url('assets/img/consultorio-yucatan-dental1.webp') ?>" alt="<?= esc(lang('Pages.home.intro2Alt'), 'attr') ?>" width="800" height="493" loading="lazy">
+            <p><?= esc(lang('Pages.home.intro2')) ?></p>
+        </article>
     </div>
 </section>
 
@@ -68,8 +98,7 @@ $clinic = config('Clinic');
 
 <?= $this->include('partials/cta') ?>
 
-<section class="ask">
-    <div class="ask__media bg-ask" role="img" aria-label="<?= esc(lang('Pages.home.teamAlt'), 'attr') ?>"></div>
+<section class="ask ask--simple">
     <div class="ask__text">
         <h2 class="h3"><?= esc(lang('Pages.home.ask')) ?></h2>
         <a href="mailto:<?= esc($clinic->contactEmail, 'attr') ?>"><?= esc($clinic->contactEmail) ?></a>

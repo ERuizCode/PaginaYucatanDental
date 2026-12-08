@@ -41,6 +41,9 @@ return [
         'rights'   => 'All rights reserved.',
     ],
     'cta' => [
+        'book' => 'Book an appointment',
+        'whatsapp' => 'Chat with us on WhatsApp',
+        'whatsappMsg' => 'Hello, I would like information about an appointment.',
         'title'  => 'Have a <span>question?</span>',
         'text'   => "Send it to us through our Contact form and we'll answer you personally.",
         'button' => 'Contact Us',
