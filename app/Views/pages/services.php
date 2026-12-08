@@ -38,24 +38,28 @@
         <div class="services">
             <?php foreach ($services as $s): ?>
                 <article class="service" id="<?= esc($s['slug'], 'attr') ?>">
-                    <h3><?= esc($s['name']) ?></h3>
-                    <?php if ($s['description'] !== ''): ?>
-                        <p><?= esc($s['description']) ?></p>
-                    <?php endif ?>
-                    <dl class="service__meta">
-                        <?php if ($s['cost'] !== ''): ?>
-                            <div><dt><?= esc(lang('Pages.services.cost')) ?></dt><dd><?= esc($s['cost']) ?></dd></div>
-                        <?php endif ?>
-                        <?php if ($s['duration'] !== ''): ?>
-                            <div><dt><?= esc(lang('Pages.services.duration')) ?></dt><dd><?= esc($s['duration']) ?></dd></div>
-                        <?php endif ?>
-                    </dl>
-                    <?php if ($s['notes'] !== ''): ?>
-                        <div class="service__note">
-                            <strong><?= esc(lang('Pages.services.note')) ?></strong>
-                            <?= nl2br(esc($s['notes'])) ?>
+                    <details class="service__details" open data-collapse-mobile>
+                        <summary class="service__summary"><h3><?= esc($s['name']) ?></h3></summary>
+                        <div class="service__body">
+                            <?php if ($s['description'] !== ''): ?>
+                                <p><?= esc($s['description']) ?></p>
+                            <?php endif ?>
+                            <dl class="service__meta">
+                                <?php if ($s['cost'] !== ''): ?>
+                                    <div><dt><?= esc(lang('Pages.services.cost')) ?></dt><dd><?= esc($s['cost']) ?></dd></div>
+                                <?php endif ?>
+                                <?php if ($s['duration'] !== ''): ?>
+                                    <div><dt><?= esc(lang('Pages.services.duration')) ?></dt><dd><?= esc($s['duration']) ?></dd></div>
+                                <?php endif ?>
+                            </dl>
+                            <?php if ($s['notes'] !== ''): ?>
+                                <div class="service__note">
+                                    <strong><?= esc(lang('Pages.services.note')) ?></strong>
+                                    <?= nl2br(esc($s['notes'])) ?>
+                                </div>
+                            <?php endif ?>
                         </div>
-                    <?php endif ?>
+                    </details>
                 </article>
             <?php endforeach ?>
         </div>

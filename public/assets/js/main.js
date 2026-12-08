@@ -14,6 +14,33 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
+    // Servicios: en pantallas angostas solo se ven los títulos y se abren al tocarlos;
+    // en pantallas anchas siempre están abiertos (el título no es un botón).
+    const collapsible = document.querySelectorAll('[data-collapse-mobile]');
+    if (collapsible.length) {
+        const narrow = window.matchMedia('(max-width: 900px)');
+        const openFromHash = () => {
+            const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+            const details = target && target.querySelector('[data-collapse-mobile]');
+            if (details) details.open = true;
+        };
+        const sync = () => {
+            collapsible.forEach((details) => {
+                details.open = !narrow.matches;
+                details.querySelector('summary').tabIndex = narrow.matches ? 0 : -1;
+            });
+            if (narrow.matches) openFromHash();
+        };
+        collapsible.forEach((details) => {
+            details.querySelector('summary').addEventListener('click', (e) => {
+                if (!narrow.matches) e.preventDefault();
+            });
+        });
+        narrow.addEventListener('change', sync);
+        window.addEventListener('hashchange', openFromHash);
+        sync();
+    }
+
     document.querySelectorAll('[data-slider]').forEach((slider) => {
         const track = slider.querySelector('[data-slider-track]');
         const step = () => {
