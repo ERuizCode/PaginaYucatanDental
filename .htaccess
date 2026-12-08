@@ -1,0 +1,12 @@
+# Si el servidor apunta a la raíz del proyecto (como el dominio .test de Laragon),
+# todo se envía a la carpeta public/. Así no se exponen .env, app/, vendor/, etc.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
