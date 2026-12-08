@@ -508,3 +508,36 @@ p { margin: 0 0 1em; }
     .hero__lead { font-size: 17px; }
     .hero__actions .btn { flex: 1 1 100%; text-align: center; }
 }
+
+/* ---------- Texto justificado ----------
+   Solo en párrafos largos de columnas anchas. No en títulos, textos centrados,
+   tarjetas angostas ni listas, donde aparecerían huecos grandes entre palabras.
+   La división de palabras (hyphens) usa el idioma de la página (<html lang>) y reduce esos huecos. */
+.intro p,
+.dedicated__text p:not(.signature__name),
+.service > p,
+.service__note,
+.prose p,
+.accordion__body p,
+.grid-2--center > div > p,
+.section-title:not(.section-title--center) p {
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+}
+
+/* En celular la columna es angosta: alineado a la izquierda se lee mejor. */
+@media (max-width: 600px) {
+    .intro p,
+    .dedicated__text p,
+    .service > p,
+    .service__note,
+    .prose p,
+    .accordion__body p,
+    .grid-2--center > div > p,
+    .section-title p {
+        text-align: left;
+        hyphens: manual;
+        -webkit-hyphens: manual;
+    }
+}
