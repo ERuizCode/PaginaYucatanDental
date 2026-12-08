@@ -119,7 +119,6 @@
             frame.src = link.dataset.video;
             frame.title = link.dataset.videoTitle;
             frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-            frame.allowFullscreen = true;
             frame.referrerPolicy = 'strict-origin-when-cross-origin';
             link.parentElement.classList.add('is-playing');
             link.replaceWith(frame);

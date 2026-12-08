@@ -200,4 +200,15 @@ class App extends BaseConfig
      * @see http://www.w3.org/TR/CSP/
      */
     public bool $CSPEnabled = false;
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        // En producción todo va por HTTPS: una visita por http:// se redirige a https:// antes de
+        // crear cookies (las cookies son "Secure", ver Config\Cookie). En local se deja http.
+        if (ENVIRONMENT === 'production') {
+            $this->forceGlobalSecureRequests = true;
+        }
+    }
 }
