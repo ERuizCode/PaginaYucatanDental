@@ -5,7 +5,7 @@
 
 return [
     'home' => [
-        'title'       => 'Inicio',
+        'title'       => 'Home',
         'h1' => 'Dental specialists in the heart of Mérida',
         'heroEyebrow' => 'Yucatan Dental · Centro Histórico, Mérida',
         'heroLead' => 'Aesthetic and prosthetic dentistry, implants and orthodontics with certified specialists. Personal attention in English and Spanish.',
