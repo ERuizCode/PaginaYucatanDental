@@ -41,6 +41,7 @@ return [
         'contact'  => 'Contacto',
         'location' => 'Ubicación',
         'mapAlt'   => 'Mapa de la ubicación de Yucatan Dental',
+        'facebook' => 'Yucatan Dental en Facebook',
         'rights'   => 'Todos los derechos reservados.',
     ],
     'cta' => [

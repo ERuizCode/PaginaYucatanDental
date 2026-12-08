@@ -4,6 +4,13 @@
         <div>
             <img src="<?= base_url('assets/img/logo-white.png') ?>" alt="<?= esc($clinic->name, 'attr') ?>" width="184" height="17" class="site-footer__logo" loading="lazy">
             <p><?= esc(lang('Site.footer.mission')) ?></p>
+            <ul class="social">
+                <li>
+                    <a href="<?= esc($clinic->facebook, 'attr') ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= esc(lang('Site.footer.facebook'), 'attr') ?>" title="<?= esc(lang('Site.footer.facebook'), 'attr') ?>">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg>
+                    </a>
+                </li>
+            </ul>
         </div>
 
         <div>

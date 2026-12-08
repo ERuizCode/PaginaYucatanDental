@@ -25,6 +25,9 @@ class Clinic extends BaseConfig
     public string $email        = 'info@yucatandental.com';
     public string $contactEmail = 'yucatandental@gmail.com';
 
+    /** Redes sociales (pie de página y datos estructurados "sameAs"). */
+    public string $facebook = 'https://www.facebook.com/yucatandental';
+
     public string $street     = 'Calle 53 #518-B, Colonia Centro';
     public string $city       = 'Mérida';
     public string $region     = 'Yucatán';

@@ -55,7 +55,7 @@ $dentist = [
     ],
     'openingHoursSpecification' => $openingHours,
     'availableLanguage'         => ['English', 'Spanish'],
-    'sameAs'                    => [$clinic->videoUrl],
+    'sameAs'                    => [$clinic->facebook, $clinic->videoUrl],
 ];
 ?>
 <!DOCTYPE html>
