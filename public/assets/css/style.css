@@ -325,12 +325,15 @@ p { margin: 0 0 1em; }
 .service__note { margin-top: 14px; padding: 12px 16px; background: var(--soft); border-radius: 8px; font-size: 14px; }
 /* Cada servicio es un <details>: abierto en computadora; en celular/tablet main.js lo cierra
    y solo se ve el título (se abre al tocarlo). Sin JavaScript todo queda abierto. */
-.service__summary { list-style: none; cursor: default; }
+.service__summary { list-style: none; cursor: default; display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+.service__summary h3 { margin: 0; }
+.service__icon { flex: none; width: 64px; height: 64px; }
 .service__summary::-webkit-details-marker { display: none; }
 @media (max-width: 900px) {
     .services { gap: 12px; }
     .service { padding: 0; }
-    .service__summary { cursor: pointer; position: relative; padding: 18px 56px 18px 22px; }
+    .service__summary { cursor: pointer; position: relative; padding: 14px 56px 14px 16px; gap: 12px; margin-bottom: 0; }
+    .service__icon { width: 44px; height: 44px; }
     .service__summary h3 { margin: 0; font-size: 19px; }
     .service__summary::after {
         content: "+"; position: absolute; right: 22px; top: 50%; translate: 0 -50%;

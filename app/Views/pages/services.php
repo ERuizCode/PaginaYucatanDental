@@ -35,11 +35,15 @@
             <p><?= esc(lang('Pages.services.listText')) ?></p>
         </header>
 
+        <?php $icons = asset('assets/img/services.svg'); // ilustraciones propias (tools/service-icons.py) ?>
         <div class="services">
             <?php foreach ($services as $s): ?>
                 <article class="service" id="<?= esc($s['slug'], 'attr') ?>">
                     <details class="service__details" open data-collapse-mobile>
-                        <summary class="service__summary"><h3><?= esc($s['name']) ?></h3></summary>
+                        <summary class="service__summary">
+                            <svg class="service__icon" aria-hidden="true" focusable="false"><use href="<?= esc($icons, 'attr') ?>#<?= esc($s['slug'], 'attr') ?>"></use></svg>
+                            <h3><?= esc($s['name']) ?></h3>
+                        </summary>
                         <div class="service__body">
                             <?php if ($s['description'] !== ''): ?>
                                 <p><?= esc($s['description']) ?></p>
