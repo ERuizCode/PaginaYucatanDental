@@ -71,7 +71,9 @@
 
     // Aparición suave al bajar. Solo se anima lo que al cargar está fuera de la pantalla
     // (lo visible no parpadea ni se retrasa) y cada elemento se anima una sola vez.
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Sin movimiento si el sistema lo pide o si el visitante eligió "Detener animaciones".
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        || document.documentElement.classList.contains('a11y-motion');
     if (!calm && 'IntersectionObserver' in window) {
         const selectors = [
             'main .section-title', 'main .intro > article', 'main .grid-2 > *', 'main .grid-faq > *',
@@ -145,7 +147,67 @@
             slider.addEventListener('focusin', stop);
             slider.addEventListener('focusout', start);
             track.addEventListener('touchstart', () => setPaused(true), { passive: true });
+            document.addEventListener('yd:stop-motion', () => setPaused(true));
             start();
         }
     });
+
+    // Panel de accesibilidad: tamaño de texto, alto contraste, subrayar enlaces, detener animaciones
+    // y espaciado. Las preferencias se guardan en este navegador (localStorage), nunca en el servidor.
+    const a11y = document.querySelector('[data-a11y]');
+    if (a11y) {
+        const KEY = 'yd-a11y';
+        const html = document.documentElement;
+        const toggleBtn = a11y.querySelector('.a11y__toggle');
+        const panel = a11y.querySelector('.a11y__panel');
+        let prefs = {};
+        try { prefs = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { prefs = {}; }
+
+        const apply = () => {
+            html.classList.remove('a11y-text-1', 'a11y-text-2');
+            if (prefs.text === 1 || prefs.text === 2) html.classList.add('a11y-text-' + prefs.text);
+            ['contrast', 'links', 'motion', 'spacing'].forEach((key) => html.classList.toggle('a11y-' + key, prefs[key] === true));
+            a11y.querySelectorAll('[data-a11y-text]').forEach((b) => {
+                b.setAttribute('aria-pressed', String(Number(b.dataset.a11yText) === (prefs.text || 0)));
+            });
+            a11y.querySelectorAll('[data-a11y-toggle]').forEach((b) => {
+                b.setAttribute('aria-pressed', String(prefs[b.dataset.a11yToggle] === true));
+            });
+            try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) { /* sin almacenamiento: dura solo esta visita */ }
+        };
+
+        const setOpen = (open, returnFocus = false) => {
+            panel.hidden = !open;
+            toggleBtn.setAttribute('aria-expanded', String(open));
+            if (open) panel.querySelector('[data-a11y-text][aria-pressed="true"]')?.focus();
+            else if (returnFocus) toggleBtn.focus();
+        };
+
+        toggleBtn.addEventListener('click', () => setOpen(panel.hidden));
+        a11y.querySelector('[data-a11y-close]').addEventListener('click', () => setOpen(false, true));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !panel.hidden) setOpen(false, true);
+        });
+        document.addEventListener('click', (e) => {
+            if (!panel.hidden && !a11y.contains(e.target)) setOpen(false);
+        });
+
+        a11y.querySelectorAll('[data-a11y-text]').forEach((b) => b.addEventListener('click', () => {
+            prefs.text = Number(b.dataset.a11yText);
+            apply();
+        }));
+        a11y.querySelectorAll('[data-a11y-toggle]').forEach((b) => b.addEventListener('click', () => {
+            const key = b.dataset.a11yToggle;
+            prefs[key] = !prefs[key];
+            apply();
+            if (key === 'motion' && prefs.motion) document.dispatchEvent(new CustomEvent('yd:stop-motion'));
+        }));
+        a11y.querySelector('[data-a11y-reset]').addEventListener('click', () => {
+            prefs = {};
+            apply();
+        });
+
+        apply();
+        a11y.hidden = false;
+    }
 })();

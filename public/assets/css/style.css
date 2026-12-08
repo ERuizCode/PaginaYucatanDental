@@ -479,6 +479,84 @@ p { margin: 0 0 1em; }
 .wa-float:hover { transform: scale(1.07); color: var(--white); background: #168a45; }
 .wa-float svg { width: 30px; height: 30px; fill: currentColor; }
 
+/* ---------- Botón y panel de accesibilidad (encima del botón de WhatsApp) ---------- */
+.a11y[hidden] { display: none; }
+.a11y__toggle {
+    position: fixed; right: 22px; bottom: 90px; z-index: 60;
+    width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--white);
+    display: grid; place-items: center; cursor: pointer;
+    background: var(--navy); color: var(--white);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
+}
+.a11y__toggle svg { width: 32px; height: 32px; fill: currentColor; }
+.a11y__toggle:hover, .a11y__toggle[aria-expanded="true"] { background: var(--navy-dark); }
+.a11y__panel {
+    position: fixed; right: 22px; bottom: 158px; z-index: 61;
+    width: min(320px, calc(100vw - 32px)); max-height: calc(100vh - 180px); overflow-y: auto;
+    padding: 18px; background: var(--white); color: var(--text);
+    border: 1px solid var(--field-border); border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(17, 26, 74, .22);
+}
+.a11y__panel[hidden] { display: none; }
+.a11y__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.a11y__title { margin: 0; font-size: 20px; }
+.a11y__close {
+    width: 40px; height: 40px; display: grid; place-items: center; margin-right: -8px;
+    background: none; border: 0; border-radius: 8px; color: var(--navy); cursor: pointer;
+}
+.a11y__close:hover { background: var(--soft); }
+.a11y__close svg, .a11y__option svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; flex: none; }
+.a11y__group { border: 0; margin: 0 0 6px; padding: 0; }
+.a11y__group legend { padding: 0; margin-bottom: 6px; font: 600 14px/1.4 var(--font-head); color: var(--navy); }
+.a11y__sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.a11y__sizes button, .a11y__option, .a11y__reset {
+    border: 1px solid var(--field-border); border-radius: 10px; background: var(--white);
+    color: var(--navy); font-family: var(--font-head); cursor: pointer;
+}
+.a11y__sizes button { display: grid; justify-items: center; gap: 2px; padding: 8px 4px; }
+.a11y__sample { font-size: 20px; font-weight: 700; line-height: 1; }
+.a11y__size-name { font-size: 12px; }
+.a11y__option {
+    display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 8px;
+    padding: 11px 14px; font-size: 15px; font-weight: 600; text-align: left; line-height: 1.3;
+}
+/* Estado activo: relleno azul y palomita (no depende solo del color). */
+.a11y__option::after { content: ""; margin-left: auto; width: 18px; height: 10px; flex: none; }
+.a11y__option[aria-pressed="true"]::after { border-left: 3px solid currentColor; border-bottom: 3px solid currentColor; rotate: -45deg; translate: 0 -3px; width: 16px; height: 8px; }
+.a11y__sizes button[aria-pressed="true"], .a11y__option[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.a11y__sizes button:hover:not([aria-pressed="true"]), .a11y__option:hover:not([aria-pressed="true"]), .a11y__reset:hover { background: var(--soft); }
+.a11y__reset { width: 100%; margin-top: 12px; padding: 10px; font-size: 14px; font-weight: 700; }
+.a11y__note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+
+/* ---------- Efectos de las opciones de accesibilidad (clases en <html>) ---------- */
+/* Texto más grande: se amplía el contenido y el pie (el menú ya es grande y así no se desborda). */
+html.a11y-text-1 main, html.a11y-text-1 .site-footer { zoom: 1.15; }
+html.a11y-text-2 main, html.a11y-text-2 .site-footer { zoom: 1.3; }
+
+/* Alto contraste: textos más oscuros, fondos blancos y bordes marcados. */
+html.a11y-contrast {
+    --text: #0d1126; --muted: #2b3040; --navy-soft: #1e2d78;
+    --line: #5a6072; --field-border: #3d4455; --soft: #fff; --sand: #fff;
+}
+html.a11y-contrast .hero { background: var(--white); }
+html.a11y-contrast .page-hero::before { background: rgba(17, 26, 74, .92); }
+html.a11y-contrast .topbar, html.a11y-contrast .cta, html.a11y-contrast .site-footer,
+html.a11y-contrast .site-footer a, html.a11y-contrast .eyebrow--light, html.a11y-contrast .cta .h3 span { color: var(--white); }
+html.a11y-contrast .service, html.a11y-contrast .testimonial, html.a11y-contrast .trust__item { border-color: var(--line); }
+
+/* Subrayar enlaces (no solo el color los distingue). */
+html.a11y-links a:not(.btn):not(.wa-float):not(.play):not(.skip-link):not(.site-header__logo) { text-decoration: underline !important; text-underline-offset: 3px; }
+
+/* Detener animaciones y transiciones (incluye el carrusel, que main.js pausa). */
+html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { animation: none !important; transition: none !important; }
+html.a11y-motion .reveal { opacity: 1 !important; transform: none !important; }
+
+/* Más espacio entre letras, palabras y líneas; texto alineado a la izquierda (mejor para dislexia). */
+html.a11y-spacing body { letter-spacing: .04em; word-spacing: .12em; }
+html.a11y-spacing :is(p, li, dd, dt, blockquote, label, summary) { line-height: 2 !important; }
+html.a11y-spacing :is(p, .service__note) { text-align: left !important; hyphens: manual !important; -webkit-hyphens: manual !important; }
+html.a11y-spacing p { margin-bottom: 1.4em; }
+
 /* ---------- Ventanas del formulario (SweetAlert2) con el estilo del sitio ---------- */
 .swal-yd.swal2-popup { font-family: var(--font-body); border-radius: 14px; padding: 2em 1.5em 1.75em; }
 .swal-yd .swal2-title { font-family: var(--font-head); color: var(--navy); font-size: 26px; }
@@ -663,6 +741,8 @@ p { margin: 0 0 1em; }
     .hero__actions .btn { flex: 1 1 100%; text-align: center; }
     .hero__media img { aspect-ratio: 4 / 3; }
     .wa-float { right: 16px; bottom: 16px; width: 52px; height: 52px; }
+    .a11y__toggle { right: 16px; bottom: 78px; width: 52px; height: 52px; }
+    .a11y__panel { right: 16px; bottom: 140px; max-height: calc(100vh - 160px); }
 }
 
 @media (max-width: 400px) {

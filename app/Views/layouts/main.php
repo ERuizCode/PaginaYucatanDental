@@ -95,6 +95,7 @@ $dentist = [
     <link rel="preload" href="<?= base_url('assets/fonts/opensans-latin.woff2') ?>" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="<?= base_url('assets/fonts/catamaran-latin.woff2') ?>" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= asset('assets/css/style.css') ?>">
+    <script src="<?= asset('assets/js/a11y-init.js') ?>"></script>
 
     <script type="application/ld+json"><?= json_ld($dentist) ?></script>
     <?= $head ?>
@@ -113,6 +114,8 @@ $dentist = [
     <a class="wa-float" href="<?= esc(whatsapp_url(), 'attr') ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= esc(lang('Site.cta.whatsapp'), 'attr') ?>" title="<?= esc(lang('Site.cta.whatsapp'), 'attr') ?>">
         <?= view('partials/icon-whatsapp') ?>
     </a>
+
+    <?= $this->include('partials/a11y') ?>
 
     <script src="<?= asset('assets/js/main.js') ?>" defer></script>
 </body>
