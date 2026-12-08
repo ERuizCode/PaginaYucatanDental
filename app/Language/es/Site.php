@@ -58,6 +58,7 @@ return [
         'prev'       => 'Testimonio anterior',
         'next'       => 'Testimonio siguiente',
         'translated' => 'Traducido del inglés',
+        'sourceGoogle' => 'Reseña de Google',
         'google'     => '{0} de 5 en Google',
         'googleCount' => '{0} opiniones',
         'googleLink' => 'Ver opiniones en Google',

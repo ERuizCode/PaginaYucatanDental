@@ -2,7 +2,7 @@
 /**
  * Carrusel de testimonios.
  *
- * @var list<array{title: string, text: string, author: string}> $testimonials
+ * @var list<array{title: string, text: string, author: string, source?: string}> $testimonials
  */
 $translated = lang('Site.testimonials.translated');
 ?>
@@ -16,7 +16,8 @@ $translated = lang('Site.testimonials.translated');
                 <blockquote><p><?= esc($t['text']) ?></p></blockquote>
                 <figcaption>
                     <?= esc($t['author']) ?>
-                    <?php if ($translated !== ''): ?><small class="testimonial__note"><?= esc($translated) ?></small><?php endif ?>
+                    <?php $notes = array_filter([($t['source'] ?? '') === 'google' ? lang('Site.testimonials.sourceGoogle') : '', $translated]); ?>
+                    <?php if ($notes !== []): ?><small class="testimonial__note"><?= esc(implode(' · ', $notes)) ?></small><?php endif ?>
                 </figcaption>
             </figure>
         <?php endforeach ?>

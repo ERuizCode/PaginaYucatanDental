@@ -58,6 +58,7 @@ return [
         'prev'       => 'Previous testimonial',
         'next'       => 'Next testimonial',
         'translated' => '',
+        'sourceGoogle' => 'Google review',
         'google'     => '{0} out of 5 on Google',
         'googleCount' => '{0} reviews',
         'googleLink' => 'Read reviews on Google',
