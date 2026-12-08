@@ -201,7 +201,7 @@
         const apply = () => {
             html.classList.remove('a11y-text-1', 'a11y-text-2');
             if (prefs.text === 1 || prefs.text === 2) html.classList.add('a11y-text-' + prefs.text);
-            ['contrast', 'links', 'motion', 'spacing', 'wordstart'].forEach((key) => html.classList.toggle('a11y-' + key, prefs[key] === true));
+            ['contrast', 'links', 'motion', 'font', 'spacing', 'wordstart'].forEach((key) => html.classList.toggle('a11y-' + key, prefs[key] === true));
             if (prefs.wordstart === true) markWords(); else unmarkWords();
             a11y.querySelectorAll('[data-a11y-text]').forEach((b) => {
                 b.setAttribute('aria-pressed', String(Number(b.dataset.a11yText) === (prefs.text || 0)));

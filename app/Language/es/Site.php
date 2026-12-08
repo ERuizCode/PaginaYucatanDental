@@ -93,6 +93,7 @@ return [
         'links'    => 'Subrayar enlaces',
         'motion'   => 'Detener animaciones',
         'spacing'  => 'Más espacio entre letras y líneas',
+        'font'      => 'Letra de alta legibilidad',
         'wordstart' => 'Resaltar el inicio de las palabras',
         'reset'    => 'Restablecer',
         'note'     => 'Sus preferencias se guardan solo en este navegador.',

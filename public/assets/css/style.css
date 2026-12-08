@@ -9,6 +9,16 @@
     src: url("../fonts/catamaran-latin.woff2") format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Letra de alta legibilidad (opción del panel de accesibilidad). Licencia SIL OFL 1.1
+   (atkinson-hyperlegible-next-OFL.txt). El navegador solo la descarga si el visitante la activa. */
+@font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url("../fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 @font-face {
     font-family: "Open Sans";
     font-style: normal;
@@ -543,6 +553,9 @@ html.a11y-contrast .page-hero::before { background: rgba(17, 26, 74, .92); }
 html.a11y-contrast .topbar, html.a11y-contrast .cta, html.a11y-contrast .site-footer,
 html.a11y-contrast .site-footer a, html.a11y-contrast .eyebrow--light, html.a11y-contrast .cta .h3 span { color: var(--white); }
 html.a11y-contrast .service, html.a11y-contrast .testimonial, html.a11y-contrast .trust__item { border-color: var(--line); }
+
+/* Letra de alta legibilidad en todo el sitio (textos y títulos). */
+html.a11y-font { --font-body: "Atkinson Hyperlegible Next", sans-serif; --font-head: "Atkinson Hyperlegible Next", sans-serif; }
 
 /* Subrayar enlaces (no solo el color los distingue). */
 html.a11y-links a:not(.btn):not(.wa-float):not(.play):not(.skip-link):not(.site-header__logo) { text-decoration: underline !important; text-underline-offset: 3px; }

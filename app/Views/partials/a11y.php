@@ -8,6 +8,7 @@ $options = [
     'contrast' => '<circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
     'links'    => '<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/>',
     'motion'   => '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+    'font'     => '<path d="M3 19 8 5l5 14M4.8 14h6.4"/><path d="M20 19v-6a3 3 0 0 0-5.5-1.6M20 16.5a3 2.5 0 1 1-3-2.5h3"/>',
     'spacing'  => '<path d="M4 6h16M4 12h16M4 18h10"/>',
     'wordstart' => '<path d="M7 5h5a3.5 3.5 0 0 1 0 7H7zM7 12h6a3.5 3.5 0 0 1 0 7H7z" stroke-width="2.6"/>',
 ];
