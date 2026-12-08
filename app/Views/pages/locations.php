@@ -20,9 +20,19 @@ $address = $clinic->street . ', ' . $clinic->postalCode . ' ' . $clinic->city . 
 
 <section class="section">
     <div class="container grid-2 grid-2--center">
-        <div class="gallery">
-            <img class="rounded" src="<?= base_url('assets/img/our-location.webp') ?>" alt="<?= esc(lang('Pages.locations.receptionAlt'), 'attr') ?>" width="525" height="389" loading="lazy">
-            <img class="rounded" src="<?= base_url('assets/img/fachada.webp') ?>" alt="<?= esc(lang('Pages.locations.facadeAlt'), 'attr') ?>" width="525" height="389" loading="lazy">
+        <?php $photos = lang('Pages.locations.photos'); ?>
+        <!-- Galería sin avance automático: la persona decide cuándo cambiar de foto. -->
+        <div class="slider slider--gallery" data-slider>
+            <button class="slider__btn slider__btn--prev" type="button" data-slider-prev aria-label="<?= esc(lang('Pages.locations.prev'), 'attr') ?>">‹</button>
+            <div class="slider__track" data-slider-track tabindex="0" role="region" aria-label="<?= esc(lang('Pages.locations.gallery'), 'attr') ?>">
+                <?php foreach ($photos as $i => [$file, $width, $height, $caption, $alt]): ?>
+                    <figure class="photo">
+                        <img src="<?= asset('assets/img/' . $file) ?>" alt="<?= esc($alt, 'attr') ?>" width="<?= $width ?>" height="<?= $height ?>"<?= $i > 0 ? ' loading="lazy"' : '' ?>>
+                        <figcaption><span class="photo__count"><?= esc(lang('Pages.locations.photoOf', [$i + 1, count($photos)])) ?></span><?= esc($caption) ?></figcaption>
+                    </figure>
+                <?php endforeach ?>
+            </div>
+            <button class="slider__btn slider__btn--next" type="button" data-slider-next aria-label="<?= esc(lang('Pages.locations.next'), 'attr') ?>">›</button>
         </div>
         <div>
             <header class="section-title">

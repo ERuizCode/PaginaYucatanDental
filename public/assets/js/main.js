@@ -109,6 +109,11 @@
 
     document.querySelectorAll('[data-slider]').forEach((slider) => {
         const track = slider.querySelector('[data-slider-track]');
+        // Si todo cabe a la vista no hay nada que recorrer: se ocultan flechas y pausa, y no avanza solo.
+        const canScroll = () => track.scrollWidth > track.clientWidth + 4;
+        const update = () => slider.classList.toggle('is-static', !canScroll());
+        update();
+        if ('ResizeObserver' in window) new ResizeObserver(update).observe(track);
         const step = () => {
             const item = track.firstElementChild;
             return item ? item.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
@@ -131,7 +136,7 @@
             let timer = null;
             let userPaused = false;
             const stop = () => { clearInterval(timer); timer = null; };
-            const start = () => { stop(); if (!userPaused) timer = setInterval(() => go(1), 7000); };
+            const start = () => { stop(); if (!userPaused) timer = setInterval(() => { if (canScroll()) go(1); }, 7000); };
             const setPaused = (paused) => {
                 userPaused = paused;
                 pause.setAttribute('aria-pressed', String(paused));

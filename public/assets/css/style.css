@@ -265,6 +265,19 @@ p { margin: 0 0 1em; }
 .slider__pause:hover { background: var(--soft); }
 .slider__pause svg { width: 14px; height: 14px; fill: currentColor; }
 .slider__btn--next { right: 0; }
+.slider.is-static { padding-inline: 0; }
+.slider.is-static .slider__btn, .slider.is-static .slider__pause { display: none; }
+
+/* Galería de fotos: una foto a la vez, flechas sobre la imagen (también en celular) */
+.slider--gallery { padding: 0; }
+.slider--gallery .slider__track { grid-auto-columns: 100%; column-gap: 16px; padding: 0; }
+.photo { margin: 0; scroll-snap-align: start; }
+.photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.photo figcaption { margin-top: 10px; font-size: 15px; color: var(--text); }
+.photo__count { font-family: var(--font-head); font-weight: 700; color: var(--navy); margin-right: 6px; }
+.slider--gallery .slider__btn { display: grid; place-items: center; width: 44px; height: 44px; top: calc((100% - 34px) / 2); translate: 0 -50%; box-shadow: 0 4px 14px rgba(17, 26, 74, .25); }
+.slider--gallery .slider__btn--prev { left: 12px; }
+.slider--gallery .slider__btn--next { right: 12px; }
 
 .testimonial {
     scroll-snap-align: start;
@@ -367,8 +380,6 @@ p { margin: 0 0 1em; }
 
 /* ---------- Ubicación ---------- */
 .map iframe { display: block; width: 100%; height: 420px; border: 0; }
-.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.gallery img { aspect-ratio: 3 / 4; object-fit: cover; width: 100%; }
 .contact-list { list-style: none; padding: 0; margin: 0; }
 .contact-list li { margin-bottom: 8px; }
 .contact-list--icons li { display: flex; gap: 12px; align-items: center; }
