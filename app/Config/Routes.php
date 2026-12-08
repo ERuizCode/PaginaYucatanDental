@@ -38,5 +38,14 @@ $routes->match(['GET', 'HEAD'], 'sitemap.xml', 'Sitemap::index');
 // Imágenes del WordPress original -> imágenes nuevas (301).
 $routes->get('wp-content/uploads/(:any)', 'Legacy::upload/$1');
 
+// Páginas viejas del WordPress con equivalente -> página nueva (301),
+// y contenido de demostración que ya no existe -> 410. Ver App\Controllers\Legacy.
+foreach (array_keys(\App\Controllers\Legacy::MOVED) as $from) {
+    $routes->match(['GET', 'HEAD'], $from, 'Legacy::moved');
+}
+foreach (\App\Controllers\Legacy::GONE as $pattern) {
+    $routes->match(['GET', 'HEAD'], $pattern, 'Legacy::gone');
+}
+
 // Página 404 con el diseño del sitio.
 $routes->set404Override('App\Controllers\Errors::notFound');
