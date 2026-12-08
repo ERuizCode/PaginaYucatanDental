@@ -117,7 +117,7 @@ p { margin: 0 0 1em; }
     line-height: 1.2;
     text-decoration: none;
     cursor: pointer;
-    transition: background .2s, color .2s, border-color .2s, transform .2s;
+    transition: background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s;
 }
 .btn:hover { background: var(--orange-dark); color: var(--white); transform: translateY(-1px); }
 .btn--outline { background: transparent; border-color: var(--navy); color: var(--navy); }
@@ -456,13 +456,65 @@ p { margin: 0 0 1em; }
 .wa-float:hover { transform: scale(1.07); color: var(--white); }
 .wa-float svg { width: 30px; height: 30px; fill: currentColor; }
 
-/* ---------- Animación suave al aparecer (desactivada si el sistema pide menos movimiento) ---------- */
+/* ---------- Animaciones ----------
+   Sutiles y rápidas: solo opacidad y desplazamiento (no recalculan el diseño de la página).
+   Todo queda desactivado si el sistema del visitante pide menos movimiento. */
 @media (prefers-reduced-motion: no-preference) {
-    .hero__text, .hero__media { animation: rise .7s ease-out both; }
+    /* Entrada del encabezado de cada página */
+    .hero__text, .hero__media, .page-hero .container { animation: rise .7s ease-out both; }
     .hero__media { animation-delay: .12s; }
     @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-}
 
+    /* Aparición al bajar: main.js agrega .reveal solo a lo que está fuera de la pantalla al cargar,
+       así nada visible parpadea y sin JavaScript todo se ve normal. */
+    html .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity .55s ease-out, transform .55s cubic-bezier(.2, .7, .2, 1);
+        transition-delay: var(--reveal-delay, 0s);
+    }
+    html .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* Menú de celular: se despliega en lugar de aparecer de golpe */
+    @media (max-width: 1100px) {
+        .is-open .main-nav { animation: drop .22s ease-out; }
+        @keyframes drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+    }
+
+    /* Preguntas y servicios desplegables: abren con transición (navegadores que lo soportan) */
+    :root { interpolate-size: allow-keywords; }
+    .accordion details::details-content,
+    .service__details::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition: block-size .3s ease, content-visibility .3s allow-discrete;
+    }
+    .accordion details[open]::details-content,
+    .service__details[open]::details-content { block-size: auto; }
+
+    /* Solo con mouse (en celular el "hover" se queda pegado al tocar) */
+    @media (hover: hover) {
+        .testimonial { transition: transform .25s ease, box-shadow .25s ease; }
+        .testimonial:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(17, 26, 74, .12); }
+
+        .btn:hover { box-shadow: 0 8px 18px rgba(17, 26, 74, .14); }
+
+        @media (min-width: 901px) {
+            .service { transition: transform .25s ease, box-shadow .25s ease; }
+            .service:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(17, 26, 74, .12); }
+        }
+
+        /* Línea que crece bajo el enlace del menú */
+        @media (min-width: 1101px) {
+            .main-nav ul a {
+                background: linear-gradient(var(--orange), var(--orange)) no-repeat 0 100% / 0 2px;
+                transition: background-size .25s ease, color .2s;
+            }
+            .main-nav ul a:hover { background-size: 100% 2px; }
+            .main-nav ul a.is-active { background: none; }
+        }
+    }
+}
 
 /* ---------- Texto justificado ----------
    Solo en párrafos largos de columnas anchas. No en títulos, textos centrados,

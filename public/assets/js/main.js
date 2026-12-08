@@ -41,6 +41,42 @@
         sync();
     }
 
+    // Aparición suave al bajar. Solo se anima lo que al cargar está fuera de la pantalla
+    // (lo visible no parpadea ni se retrasa) y cada elemento se anima una sola vez.
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm && 'IntersectionObserver' in window) {
+        const selectors = [
+            'main .section-title', 'main .intro > article', 'main .grid-2 > *', 'main .grid-faq > *',
+            'main .service', 'main .slider', 'main .trust__item', 'main .dedicated__text',
+            'main .cta .container', 'main .ask__text', 'main .prose', 'main .gallery > *', 'main .map',
+        ];
+        const fold = window.innerHeight;
+        const items = [...document.querySelectorAll(selectors.join(','))]
+            .filter((el) => el.getBoundingClientRect().top > fold);
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                observer.unobserve(el);
+                el.classList.add('is-visible');
+                // Al terminar se quitan las clases para que no interfieran con otros efectos (hover).
+                setTimeout(() => {
+                    el.classList.remove('reveal', 'is-visible');
+                    el.style.removeProperty('--reveal-delay');
+                }, 900);
+            });
+        }, { rootMargin: '0px 0px -8% 0px' });
+
+        items.forEach((el) => {
+            // Escalonado según la posición horizontal: en una fila, de izquierda a derecha (máximo 0.24 s).
+            const step = Math.min(3, Math.floor((el.getBoundingClientRect().left / window.innerWidth) * 4));
+            if (step > 0) el.style.setProperty('--reveal-delay', step * 0.08 + 's');
+            el.classList.add('reveal');
+            observer.observe(el);
+        });
+    }
+
     document.querySelectorAll('[data-slider]').forEach((slider) => {
         const track = slider.querySelector('[data-slider-track]');
         const step = () => {
