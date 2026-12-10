@@ -28,7 +28,7 @@ $error   = static fn (string $f): string => isset($errors[$f]) ? '<small class="
 
 <section class="section">
     <div class="container grid-2 grid-2--center">
-        <img class="rounded" src="<?= base_url('assets/img/contacto.webp') ?>" alt="<?= esc(lang('Pages.contact.imgAlt'), 'attr') ?>" width="525" height="652" loading="lazy">
+        <img class="rounded" src="<?= asset('assets/img/contacto.webp') ?>" alt="<?= esc(lang('Pages.contact.imgAlt'), 'attr') ?>" width="525" height="652" loading="lazy">
 
         <div>
             <header class="section-title">

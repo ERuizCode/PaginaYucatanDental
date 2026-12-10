@@ -33,7 +33,6 @@ foreach ($clinic->hours as $day => $time) {
     }
 }
 $dentist = [
-    '@context'    => 'https://schema.org',
     '@type'       => 'Dentist',
     '@id'         => $clinic->siteUrl . '#dentist',
     'name'        => $clinic->name,
@@ -57,7 +56,54 @@ $dentist = [
     'hasMap'                    => $clinic->googleReviewsUrl,
     'availableLanguage'         => ['English', 'Spanish'],
     'sameAs'                    => [$clinic->facebook, $clinic->videoUrl],
+    'medicalSpecialty'          => 'Dentistry',
+    'areaServed'                => ['@type' => 'City', 'name' => 'Mérida'],
 ];
+
+// Tratamientos (nombres en inglés) y equipo, tomados del contenido para no repetirlos a mano.
+$contentEn = static function (string $file): array {
+    $path = APPPATH . "Content/en/{$file}.php";
+
+    return is_file($path) ? (require $path) : [];
+};
+$procedures = [];
+foreach ($contentEn('services') as $service) {
+    if (! empty($service['name'])) {
+        $procedures[] = ['@type' => 'MedicalProcedure', 'name' => $service['name']];
+    }
+}
+if ($procedures !== []) {
+    $dentist['availableService'] = $procedures;
+}
+$employees = [];
+foreach ($contentEn('team') as $member) {
+    if (! empty($member['name'])) {
+        // Nombre incluido para que la referencia se entienda también fuera de la página "Nosotros".
+        $employees[] = ['@type' => 'Person', '@id' => person_id($member['name']), 'name' => $member['name']];
+    }
+}
+if ($employees !== []) {
+    $dentist['employee'] = $employees;
+}
+
+$website = [
+    '@type'      => 'WebSite',
+    '@id'        => $clinic->siteUrl . '#website',
+    'name'       => $clinic->name,
+    'url'        => $clinic->siteUrl,
+    'inLanguage' => ['en', 'es'],
+    'publisher'  => ['@id' => $clinic->siteUrl . '#dentist'],
+];
+$graph = ['@context' => 'https://schema.org', '@graph' => [$dentist, $website]];
+
+// Migas de pan solo como datos estructurados en las páginas del menú (excepto el inicio).
+$pagePath = trim(uri_string(), '/');
+if ($pagePath !== '' && isset($clinic->menu[$pagePath])) {
+    $head .= view('partials/breadcrumb-ld', [
+        'path'  => $pagePath,
+        'title' => lang('Site.' . $clinic->menu[$pagePath]),
+    ]);
+}
 ?>
 <!DOCTYPE html>
 <html lang="<?= $locale === 'es' ? 'es-MX' : 'en-US' ?>">
@@ -83,10 +129,16 @@ $dentist = [
     <meta property="og:image" content="<?= esc($ogImage) ?>">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="<?= esc(lang('Site.ogImageAlt'), 'attr') ?>">
     <?php foreach ($clinic->languages as $code => [$short, $ogLocale]): ?>
     <meta property="<?= $code === $locale ? 'og:locale' : 'og:locale:alternate' ?>" content="<?= $ogLocale ?>">
     <?php endforeach ?>
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= esc($fullTitle) ?>">
+    <?php if ($description !== ''): ?>
+    <meta name="twitter:description" content="<?= esc($description) ?>">
+    <?php endif ?>
+    <meta name="twitter:image" content="<?= esc($ogImage) ?>">
 
     <link rel="icon" href="<?= base_url('favicon.ico') ?>" sizes="48x48">
     <link rel="icon" href="<?= base_url('favicon.svg') ?>" type="image/svg+xml">
@@ -98,7 +150,7 @@ $dentist = [
     <link rel="stylesheet" href="<?= asset('assets/css/style.css') ?>">
     <script src="<?= asset('assets/js/a11y-init.js') ?>"></script>
 
-    <script type="application/ld+json"><?= json_ld($dentist) ?></script>
+    <script type="application/ld+json"><?= json_ld($graph) ?></script>
     <?= $head ?>
 </head>
 <body data-new-tab="<?= esc(lang('Site.newTab'), 'attr') ?>">

@@ -40,7 +40,7 @@ $faqSchema = [
                 <?php endforeach ?>
             </div>
         </div>
-        <img class="rounded faq-img" src="<?= base_url('assets/img/faq-img.webp') ?>" alt="<?= esc(lang('Pages.faq.imgAlt'), 'attr') ?>" width="640" height="874" loading="lazy">
+        <img class="rounded faq-img" src="<?= asset('assets/img/faq-img.webp') ?>" alt="<?= esc(lang('Pages.faq.imgAlt'), 'attr') ?>" width="640" height="874" loading="lazy">
     </div>
 </section>
 

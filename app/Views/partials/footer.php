@@ -2,7 +2,7 @@
 <footer class="site-footer">
     <div class="container site-footer__grid">
         <div>
-            <img src="<?= base_url('assets/img/logo-white.png') ?>" alt="<?= esc($clinic->name, 'attr') ?>" width="184" height="17" class="site-footer__logo" loading="lazy">
+            <img src="<?= asset('assets/img/logo-white.png') ?>" alt="<?= esc($clinic->name, 'attr') ?>" width="184" height="17" class="site-footer__logo" loading="lazy">
             <p><?= esc(lang('Site.footer.mission')) ?></p>
             <ul class="social">
                 <li>
@@ -30,7 +30,7 @@
         <div>
             <h2 class="h5"><?= lang('Site.footer.location') ?></h2>
             <a href="<?= page_url('our-locations') ?>">
-                <img src="<?= base_url('assets/img/location-yucatan-dental.webp') ?>" alt="<?= esc(lang('Site.footer.mapAlt'), 'attr') ?>" width="560" height="330" loading="lazy" class="site-footer__map">
+                <img src="<?= asset('assets/img/location-yucatan-dental.webp') ?>" alt="<?= esc(lang('Site.footer.mapAlt'), 'attr') ?>" width="560" height="330" loading="lazy" class="site-footer__map">
             </a>
         </div>
     </div>

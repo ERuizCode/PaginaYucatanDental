@@ -40,7 +40,7 @@ $directions = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlenco
                 <h1 class="h2"><?= esc(lang('Pages.locations.heading')) ?></h1>
                 <p><?= esc(lang('Pages.locations.text')) ?></p>
             </header>
-            <h3 class="h5"><?= esc(lang('Pages.locations.downtown')) ?></h3>
+            <h2 class="h5"><?= esc(lang('Pages.locations.downtown')) ?></h2>
             <ul class="contact-list contact-list--icons">
                 <li>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
@@ -62,10 +62,12 @@ $directions = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlenco
                 <a class="btn btn--outline" href="<?= esc($clinic->googleReviewsUrl, 'attr') ?>" target="_blank" rel="noopener noreferrer"><?= esc(lang('Pages.locations.openMaps')) ?></a>
             </div>
 
-            <h3 class="h5"><?= esc(lang('Site.footer.hours')) ?></h3>
+            <h2 class="h5"><?= esc(lang('Site.footer.hours')) ?></h2>
             <?= view('partials/hours', ['class' => 'hours--light']) ?>
         </div>
     </div>
 </section>
+
+<?= $this->include('partials/cta') ?>
 
 <?= $this->endSection() ?>

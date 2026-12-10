@@ -6,14 +6,6 @@
  * @var string $path  Ruta de la página actual (ej. 'privacy-notice')
  * @var string $title Nombre de la página actual
  */
-$crumbs = [
-    '@context'        => 'https://schema.org',
-    '@type'           => 'BreadcrumbList',
-    'itemListElement' => [
-        ['@type' => 'ListItem', 'position' => 1, 'name' => lang('Site.menu.home'), 'item' => canonical_url('')],
-        ['@type' => 'ListItem', 'position' => 2, 'name' => $title, 'item' => canonical_url($path)],
-    ],
-];
 ?>
 <nav class="breadcrumb" aria-label="<?= esc(lang('Site.breadcrumb'), 'attr') ?>">
     <ol>
@@ -21,4 +13,4 @@ $crumbs = [
         <li aria-current="page"><?= esc($title) ?></li>
     </ol>
 </nav>
-<script type="application/ld+json"><?= json_ld($crumbs) ?></script>
+<?= view('partials/breadcrumb-ld', ['path' => $path, 'title' => $title]) ?>

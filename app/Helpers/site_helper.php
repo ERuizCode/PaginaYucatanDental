@@ -71,3 +71,18 @@ if (! function_exists('current_locale')) {
         return service('request')->getLocale();
     }
 }
+
+if (! function_exists('person_id')) {
+    /**
+     * Identificador (@id) schema.org de un miembro del equipo, el mismo en todas las páginas
+     * (el consultorio lo enlaza como empleado y "Sobre nosotros" lo describe).
+     */
+    function person_id(string $name): string
+    {
+        $ascii = strtr($name, ['á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', 'ü' => 'u', 'ñ' => 'n',
+            'Á' => 'A', 'É' => 'E', 'Í' => 'I', 'Ó' => 'O', 'Ú' => 'U', 'Ü' => 'U', 'Ñ' => 'N']);
+        $slug  = strtolower(trim((string) preg_replace('/[^A-Za-z0-9]+/', '-', $ascii), '-'));
+
+        return config('Clinic')->siteUrl . 'about-us/#' . $slug;
+    }
+}

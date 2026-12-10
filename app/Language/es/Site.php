@@ -17,6 +17,7 @@ return [
         'close'     => 'Cerrar menú',
         'label'     => 'Principal',
     ],
+    'ogImageAlt' => 'Yucatan Dental, consultorio dental en Mérida, Yucatán',
     'breadcrumb' => 'Ruta de navegación',
     'lang' => [
         'label'  => 'Idioma',

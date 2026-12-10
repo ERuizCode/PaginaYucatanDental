@@ -682,8 +682,7 @@ b.fx { font-weight: 800; }
    Todo queda desactivado si el sistema del visitante pide menos movimiento. */
 @media (prefers-reduced-motion: no-preference) {
     /* Entrada del encabezado de cada página */
-    .hero__text, .hero__media, .page-hero .container { animation: rise .7s ease-out both; }
-    .hero__media { animation-delay: .12s; }
+    .hero__text, .page-hero .container { animation: rise .7s ease-out both; }
     @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
     /* Aparición al bajar: main.js agrega .reveal solo a lo que está fuera de la pantalla al cargar,

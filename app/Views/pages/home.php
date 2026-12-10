@@ -30,7 +30,7 @@ $clinic = config('Clinic');
             </p>
         </div>
         <div class="hero__media">
-            <img src="<?= base_url('assets/img/equipo.webp') ?>" alt="<?= esc(lang('Pages.home.teamAlt'), 'attr') ?>" width="1400" height="803" fetchpriority="high">
+            <img src="<?= asset('assets/img/equipo.webp') ?>" srcset="<?= asset('assets/img/equipo-600.webp') ?> 600w, <?= asset('assets/img/equipo-900.webp') ?> 900w, <?= asset('assets/img/equipo.webp') ?> 1400w" sizes="(max-width: 900px) 100vw, 560px" alt="<?= esc(lang('Pages.home.teamAlt'), 'attr') ?>" width="1400" height="803" fetchpriority="high">
         </div>
     </div>
 </section>
@@ -61,11 +61,11 @@ $clinic = config('Clinic');
 <section class="section">
     <div class="container grid-2 intro">
         <article>
-            <img class="rounded" src="<?= base_url('assets/img/sonrisa.webp') ?>" alt="<?= esc(lang('Pages.home.heroAlt'), 'attr') ?>" width="1200" height="900" loading="lazy">
+            <img class="rounded" src="<?= asset('assets/img/sonrisa.webp') ?>" alt="<?= esc(lang('Pages.home.heroAlt'), 'attr') ?>" width="1200" height="900" loading="lazy">
             <p><?= lang('Pages.home.intro1') /* contiene <strong> propio */ ?></p>
         </article>
         <article>
-            <img class="rounded" src="<?= base_url('assets/img/consultorio-yucatan-dental1.webp') ?>" alt="<?= esc(lang('Pages.home.intro2Alt'), 'attr') ?>" width="800" height="493" loading="lazy">
+            <img class="rounded" src="<?= asset('assets/img/consultorio-yucatan-dental1.webp') ?>" alt="<?= esc(lang('Pages.home.intro2Alt'), 'attr') ?>" width="800" height="493" loading="lazy">
             <p><?= esc(lang('Pages.home.intro2')) ?></p>
         </article>
     </div>
@@ -75,7 +75,7 @@ $clinic = config('Clinic');
     <div class="dedicated__text">
         <h2><?= esc(lang('Pages.home.dedicated')) ?></h2>
         <p><?= esc(lang('Pages.home.dedicatedText')) ?></p>
-        <img class="signature" src="<?= base_url('assets/img/firma.webp') ?>" alt="" width="320" height="95" loading="lazy">
+        <img class="signature" src="<?= asset('assets/img/firma.webp') ?>" alt="" width="320" height="95" loading="lazy">
         <p class="signature__name">Jesús Manuel Sánchez Ruz</p>
     </div>
     <div class="dedicated__media bg-dedicated">

@@ -28,7 +28,7 @@ $return = $current === '' ? '/' : '/' . $current . '/';
 <header class="site-header" id="site-header">
     <div class="container site-header__inner">
         <a class="site-header__logo" href="<?= page_url() ?>">
-            <img src="<?= base_url('assets/img/logo.png') ?>" alt="<?= esc($clinic->name, 'attr') ?>" width="184" height="17">
+            <img src="<?= asset('assets/img/logo.png') ?>" alt="<?= esc($clinic->name, 'attr') ?>" width="184" height="17">
         </a>
 
         <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" data-label-open="<?= esc(lang('Site.menu.open'), 'attr') ?>" data-label-close="<?= esc(lang('Site.menu.close'), 'attr') ?>">

@@ -21,6 +21,10 @@
     <div class="container">
         <div class="prose">
             <?= view('content/' . current_locale() . '/tourist') ?>
+            <p><?= lang('Pages.tourist.cross', [
+                '<a href="' . page_url('our-services') . '">' . esc(lang('Pages.tourist.crossServices')) . '</a>',
+                '<a href="' . page_url('faq-page') . '">' . esc(lang('Pages.tourist.crossFaq')) . '</a>',
+            ]) ?></p>
         </div>
     </div>
 </section>

@@ -17,6 +17,7 @@ return [
         'close'     => 'Close menu',
         'label'     => 'Main',
     ],
+    'ogImageAlt' => 'Yucatan Dental, dental office in Mérida, Yucatán',
     'breadcrumb' => 'Breadcrumb',
     'lang' => [
         'label'  => 'Language',

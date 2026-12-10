@@ -24,7 +24,7 @@
             <p><?= esc(lang('Pages.services.offer1')) ?></p>
             <p><?= esc(lang('Pages.services.offer2')) ?></p>
         </div>
-        <img class="rounded" src="<?= base_url('assets/img/services-teeth.webp') ?>" alt="<?= esc(lang('Pages.services.imgAlt'), 'attr') ?>" width="1000" height="667" loading="lazy">
+        <img class="rounded" src="<?= asset('assets/img/services-teeth.webp') ?>" alt="<?= esc(lang('Pages.services.imgAlt'), 'attr') ?>" width="1000" height="667" loading="lazy">
     </div>
 </section>
 
@@ -67,6 +67,10 @@
                 </article>
             <?php endforeach ?>
         </div>
+        <p class="section-title--center"><?= lang('Pages.services.cross', [
+            '<a href="' . page_url('faq-page') . '">' . esc(lang('Pages.services.crossFaq')) . '</a>',
+            '<a href="' . page_url('dental-tourist') . '">' . esc(lang('Pages.services.crossTourist')) . '</a>',
+        ]) ?></p>
     </div>
 </section>
 
