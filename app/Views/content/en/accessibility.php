@@ -22,7 +22,7 @@ $clinic = config('Clinic');
 </ul>
 
 <h2>Accessibility options</h2>
-<p>The blue button with the accessibility figure, at the bottom right, lets you adjust the site to your needs: text size, high contrast, underlined links, stopping animations, a high-legibility font (Atkinson Hyperlegible Next), a dyslexia-friendly font (OpenDyslexic), highlighted keyboard focus, more letter and line spacing, and bold word beginnings.</p>
+<p>The blue button with the accessibility figure, at the bottom right, lets you adjust the site to your needs: text size, high contrast, underlined links, stopping animations, a dyslexia-friendly font (OpenDyslexic), highlighted keyboard focus, more letter and line spacing, and bold word beginnings. In addition, the whole site uses the Atkinson Hyperlegible Next typeface, designed for easy reading.</p>
 <p><button class="btn btn--outline a11y-open-btn" type="button" data-a11y-open hidden>Open accessibility options</button></p>
 <p>Your preferences are stored only in your browser (local storage); they are not sent to our server or used to identify you.</p>
 

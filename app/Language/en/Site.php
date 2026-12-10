@@ -103,7 +103,6 @@ return [
         'links'    => 'Underline links',
         'motion'   => 'Stop animations',
         'spacing'  => 'More letter and line spacing',
-        'font'      => 'High-legibility font',
         'dyslexic'  => 'Dyslexia-friendly font',
         'wordstart' => 'Bold word beginnings',
         'focus'     => 'Highlight keyboard focus',

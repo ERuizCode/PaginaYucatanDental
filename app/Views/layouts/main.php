@@ -145,8 +145,7 @@ if ($pagePath !== '' && isset($clinic->menu[$pagePath])) {
     <link rel="apple-touch-icon" href="<?= base_url('apple-touch-icon.png') ?>">
     <meta name="theme-color" content="#1e2d78">
 
-    <link rel="preload" href="<?= base_url('assets/fonts/opensans-latin.woff2') ?>" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="<?= base_url('assets/fonts/catamaran-latin.woff2') ?>" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="<?= base_url('assets/fonts/atkinson-hyperlegible-next-latin.woff2') ?>" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= asset('assets/css/style.css') ?>">
     <script src="<?= asset('assets/js/a11y-init.js') ?>"></script>
 

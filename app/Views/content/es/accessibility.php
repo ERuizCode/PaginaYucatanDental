@@ -22,7 +22,7 @@ $clinic = config('Clinic');
 </ul>
 
 <h2>Opciones de accesibilidad</h2>
-<p>El botón azul con la figura de accesibilidad, abajo a la derecha, le permite ajustar el sitio a su gusto: tamaño del texto, alto contraste, subrayar enlaces, detener animaciones, letra de alta legibilidad (Atkinson Hyperlegible Next), letra para dislexia (OpenDyslexic), resaltar el foco del teclado, más espacio entre letras y líneas, y resaltar el inicio de las palabras.</p>
+<p>El botón azul con la figura de accesibilidad, abajo a la derecha, le permite ajustar el sitio a su gusto: tamaño del texto, alto contraste, subrayar enlaces, detener animaciones, letra para dislexia (OpenDyslexic), resaltar el foco del teclado, más espacio entre letras y líneas, y resaltar el inicio de las palabras. Además, todo el sitio usa la letra Atkinson Hyperlegible Next, diseñada para ser fácil de leer.</p>
 <p><button class="btn btn--outline a11y-open-btn" type="button" data-a11y-open hidden>Abrir opciones de accesibilidad</button></p>
 <p>Sus preferencias se guardan únicamente en su navegador (almacenamiento local); no se envían a nuestro servidor ni se usan para identificarle.</p>
 

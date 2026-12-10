@@ -103,7 +103,6 @@ return [
         'links'    => 'Subrayar enlaces',
         'motion'   => 'Detener animaciones',
         'spacing'  => 'Más espacio entre letras y líneas',
-        'font'      => 'Letra de alta legibilidad',
         'dyslexic'  => 'Letra para dislexia',
         'wordstart' => 'Resaltar el inicio de las palabras',
         'focus'     => 'Resaltar el foco del teclado',
