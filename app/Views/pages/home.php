@@ -104,8 +104,8 @@ $clinic = config('Clinic');
             <p><?= esc(lang('Pages.home.resultsText')) ?></p>
         </header>
         <?php $results = lang('Pages.home.results'); ?>
-        <!-- Misma galería que Ubicación, con avance automático cada 3 s y botón de pausa (WCAG 2.2.2). -->
-        <div class="slider slider--gallery" data-slider data-slider-interval="3000">
+        <!-- Misma galería que Ubicación, con avance automático cada 5 s y botón de pausa (WCAG 2.2.2). -->
+        <div class="slider slider--gallery" data-slider data-slider-interval="5000">
             <button class="slider__btn slider__btn--prev" type="button" data-slider-prev aria-label="<?= esc(lang('Pages.home.resultsPrev'), 'attr') ?>">‹</button>
             <div class="slider__track" data-slider-track tabindex="0" role="region" aria-label="<?= esc(lang('Pages.home.resultsGallery'), 'attr') ?>">
                 <?php foreach ($results as $i => [$file, $width, $height, $caption, $alt]): ?>
