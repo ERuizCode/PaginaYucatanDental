@@ -126,6 +126,41 @@
         });
     });
 
+    // Testimonios largos: se recortan a unas líneas y "Leer más" los despliega (el botón solo aparece si hace falta).
+    document.querySelectorAll('[data-more]').forEach((btn) => {
+        const card = btn.closest('.testimonial');
+        const p = card && card.querySelector('blockquote p');
+        if (!p) return;
+        const check = () => {
+            if (card.classList.contains('is-expanded')) return;
+            card.classList.add('is-clamped');
+            // Si solo quedaría oculta una línea, se muestra completo: un "Leer más" para una línea estorba.
+            const lineHeight = parseFloat(getComputedStyle(p).lineHeight) || 24;
+            const fits = p.scrollHeight - p.clientHeight <= lineHeight * 1.2;
+            card.classList.toggle('is-clamped', !fits);
+            btn.hidden = fits;
+        };
+        let queued = false;
+        const later = () => {
+            if (queued) return;
+            queued = true;
+            requestAnimationFrame(() => { queued = false; check(); });
+        };
+        check();
+        window.addEventListener('resize', later);
+        document.addEventListener('yd:layout-change', later);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+        btn.addEventListener('click', () => {
+            const clamped = card.classList.contains('is-clamped');
+            card.classList.toggle('is-clamped', !clamped);
+            card.classList.toggle('is-expanded', clamped);
+            btn.setAttribute('aria-expanded', String(clamped));
+            btn.textContent = clamped ? btn.dataset.labelLess : btn.dataset.labelMore;
+            // Al contraer, volver a medir: si mientras tanto cambió el ancho, quizá ya no haga falta recortar.
+            if (!clamped) check();
+        });
+    });
+
     document.querySelectorAll('[data-slider]').forEach((slider) => {
         const track = slider.querySelector('[data-slider-track]');
         // Si todo cabe a la vista no hay nada que recorrer: se ocultan flechas y pausa, y no avanza solo.
@@ -155,7 +190,7 @@
             let timer = null;
             let userPaused = false;
             const stop = () => { clearInterval(timer); timer = null; };
-            const start = () => { stop(); if (!userPaused) timer = setInterval(() => { if (canScroll()) go(1); }, 7000); };
+            const start = () => { stop(); if (!userPaused) timer = setInterval(() => { if (canScroll() && !track.querySelector('.is-expanded')) go(1); }, 7000); };
             const setPaused = (paused) => {
                 userPaused = paused;
                 pause.setAttribute('aria-pressed', String(paused));
@@ -234,6 +269,8 @@
             if (prefs.text === 1 || prefs.text === 2) html.classList.add('a11y-text-' + prefs.text);
             KEYS.forEach((key) => html.classList.toggle('a11y-' + key, isOn(key)));
             if (prefs.wordstart === true) markWords(); else unmarkWords();
+            // Tamaño de letra, interlineado y fuente cambian lo que cabe en los testimonios.
+            document.dispatchEvent(new CustomEvent('yd:layout-change'));
             a11y.querySelectorAll('[data-a11y-text]').forEach((b) => {
                 b.setAttribute('aria-pressed', String(Number(b.dataset.a11yText) === (prefs.text || 0)));
             });

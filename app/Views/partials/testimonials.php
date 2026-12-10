@@ -10,10 +10,12 @@ $translated = lang('Site.testimonials.translated');
     <button class="slider__btn slider__btn--prev" type="button" data-slider-prev aria-label="<?= esc(lang('Site.testimonials.prev'), 'attr') ?>">‹</button>
     <!-- Región enfocable: con el teclado se puede desplazar con las flechas. -->
     <div class="slider__track" data-slider-track tabindex="0" role="region" aria-label="<?= esc(lang('Site.testimonials.region'), 'attr') ?>">
-        <?php foreach ($testimonials as $t): ?>
+        <?php foreach ($testimonials as $i => $t): ?>
             <figure class="testimonial">
                 <h3 class="h4"><?= esc($t['title']) ?></h3>
-                <blockquote><p><?= esc($t['text']) ?></p></blockquote>
+                <blockquote id="testimonial-text-<?= (int) $i ?>"><p><?= esc($t['text']) ?></p></blockquote>
+                <!-- "Leer más": main.js lo muestra solo si el texto se recorta. -->
+                <button class="testimonial__more" type="button" data-more hidden aria-expanded="false" aria-controls="testimonial-text-<?= (int) $i ?>" data-label-more="<?= esc(lang('Site.testimonials.more'), 'attr') ?>" data-label-less="<?= esc(lang('Site.testimonials.less'), 'attr') ?>"><?= esc(lang('Site.testimonials.more')) ?></button>
                 <figcaption>
                     <?= esc($t['author']) ?>
                     <?php $notes = array_filter([($t['source'] ?? '') === 'google' ? lang('Site.testimonials.sourceGoogle') : '', $translated]); ?>

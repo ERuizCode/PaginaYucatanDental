@@ -63,6 +63,8 @@ return [
         'google'     => '{0} out of 5 on Google',
         'googleCount' => '{0} reviews',
         'googleLink' => 'Read reviews on Google',
+        'more'       => 'Read more',
+        'less'       => 'Show less',
     ],
     'form' => [
         'firstName'    => 'First Name',

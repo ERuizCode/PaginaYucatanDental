@@ -309,9 +309,21 @@ p { margin: 0 0 1em; }
     border: 1px solid var(--line);
     border-radius: var(--radius);
     box-shadow: 0 10px 30px rgba(30, 45, 120, .06);
+    display: flex;
+    flex-direction: column;
 }
 .testimonial blockquote { margin: 0 0 16px; font-style: italic; }
-.testimonial figcaption { font-family: var(--font-head); font-weight: 700; color: var(--navy); }
+.testimonial figcaption { margin-top: auto; font-family: var(--font-head); font-weight: 700; color: var(--navy); }
+.testimonial.is-clamped blockquote p {
+    display: -webkit-box; -webkit-line-clamp: 6; line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden;
+}
+.slider__track:has(.is-expanded) { align-items: start; }
+.testimonial__more {
+    align-self: flex-start; margin: -6px 0 16px; padding: 0; background: none; border: 0;
+    font-family: var(--font-head); font-weight: 700; font-size: 15px;
+    color: var(--navy-soft); text-decoration: underline; cursor: pointer;
+}
+.testimonial__more:hover { color: var(--orange-dark); }
 
 .cta { background: var(--navy); color: #dfe4ff; padding: 60px 0; }
 .cta__inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
