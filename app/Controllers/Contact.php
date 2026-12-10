@@ -65,19 +65,38 @@ class Contact extends BaseController
         }
 
         $name = $data['first_name'] . ' ' . $data['last_name'];
+        // Textos del correo en el idioma en que el visitante llenó el formulario.
         $body = sprintf(
-            "New appointment request from the website\n\nName: %s\nE-mail: %s\nPhone: %s\nLanguage: %s\nPrivacy notice accepted: yes\n\nMessage:\n%s\n",
+            "%s
+
+%s: %s
+%s: %s
+%s: %s
+%s: %s
+%s: %s
+
+%s:
+%s
+",
+            lang('Site.form.mailIntro'),
+            lang('Site.form.mailName'),
             $name,
+            lang('Site.form.mailEmail'),
             $data['email'],
+            lang('Site.form.mailPhone'),
             $data['phone'] ?: '-',
-            strtoupper(current_locale()),
+            lang('Site.form.mailLanguage'),
+            lang('Site.form.mailLangName'),
+            lang('Site.form.mailPrivacy'),
+            lang('Site.form.mailYes'),
+            lang('Site.form.mailMessage'),
             $data['message'],
         );
 
         $email = service('email');
         $email->setTo(config('Clinic')->email);
         $email->setReplyTo($data['email'], $name);
-        $email->setSubject('Appointment request - ' . $name);
+        $email->setSubject(lang('Site.form.mailSubject', [$name]));
         $email->setMessage($body);
 
         if (! $email->send(false)) {

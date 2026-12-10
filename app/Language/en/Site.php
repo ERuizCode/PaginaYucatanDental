@@ -83,6 +83,17 @@ return [
         'consentError' => 'You must accept the Privacy Notice to send your request.',
         'requiredHint' => 'Fields marked with * are required.',
         'optional'     => '(optional)',
+        // E-mail received by the clinic (in the visitor's language)
+        'mailSubject'  => 'Appointment request - {0}',
+        'mailIntro'    => 'New appointment request from the website',
+        'mailName'     => 'Name',
+        'mailEmail'    => 'E-mail',
+        'mailPhone'    => 'Phone',
+        'mailLanguage' => 'Language',
+        'mailLangName' => 'English',
+        'mailPrivacy'  => 'Privacy notice accepted',
+        'mailYes'      => 'yes',
+        'mailMessage'  => 'Message',
         // Pop-up windows (SweetAlert2)
         'successTitle' => 'Request sent!',
         'errorTitle'   => 'Could not send',
