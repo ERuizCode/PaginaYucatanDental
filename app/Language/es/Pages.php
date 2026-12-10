@@ -62,7 +62,7 @@ return [
         'offer1'      => 'Yucatan Dental ofrece una amplia variedad de servicios dentales, como odontología estética y prostodoncia, implantología, ortodoncia y disciplinas dentales integradas, con un alto estándar de atención y el apoyo de especialistas calificados.',
         'offer2'      => 'Usamos software dental para los expedientes de nuestros pacientes y radiografía digital. Para prótesis usamos tecnología de Nobel Biocare e Ivoclar Vivadent, y para implantes dentales, productos de Nobel Biocare, 3i y Straumann.',
         'imgAlt'      => 'Primer plano de una sonrisa con dientes blancos y parejos tras un tratamiento dental en Yucatan Dental, Mérida',
-        'cross'       => '¿Tiene dudas? Consulte nuestras {0} o conozca nuestro programa de {1}.',
+        'cross'       => '¿Tiene dudas? Consulte nuestras {0} o conozca acerca del {1} en Mérida.',
         'crossFaq'    => 'preguntas frecuentes',
         'crossTourist' => 'turismo dental',
         'list'        => 'Servicios',
