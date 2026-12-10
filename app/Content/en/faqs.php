@@ -33,7 +33,7 @@ return [
     ],
     [
         'question' => 'How much experience do you have doing dentistry for foreign travelers?',
-        'answer' => '<p>We have been working with foreigners for 8 years. We are now offering our clients the service of assisting them in planning their activities when they are not in the dentists chair, as we have been asked by so many clients to help them.</p>',
+        'answer' => '<p>We have been working with foreigners for more than 15 years. We are now offering our clients the service of assisting them in planning their activities when they are not in the dentists chair, as we have been asked by so many clients to help them.</p>',
     ],
     [
         'question' => 'Is English spoken in your office?',

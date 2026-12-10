@@ -33,7 +33,7 @@ return [
     ],
     [
         'question' => '¿Qué experiencia tienen atendiendo a pacientes extranjeros?',
-        'answer' => '<p>Llevamos 8 años atendiendo a pacientes extranjeros. Ahora también ofrecemos ayudarles a planear sus actividades cuando no están en el sillón dental, porque muchos pacientes nos lo han pedido.</p>',
+        'answer' => '<p>Llevamos más de 15 años atendiendo a pacientes extranjeros. Ahora también ofrecemos ayudarles a planear sus actividades cuando no están en el sillón dental, porque muchos pacientes nos lo han pedido.</p>',
     ],
     [
         'question' => '¿Se habla inglés en el consultorio?',
