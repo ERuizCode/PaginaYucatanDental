@@ -65,7 +65,10 @@ class Contact extends BaseController
         }
 
         $name = $data['first_name'] . ' ' . $data['last_name'];
-        // Textos del correo en el idioma en que el visitante llenó el formulario.
+        // El consultorio recibe el correo siempre en español, sin importar el idioma del sitio;
+        // la línea "Idioma" indica en cuál llenó el formulario el visitante.
+        $es = static fn (string $key, array $args = []): string => lang('Site.form.' . $key, $args, 'es');
+
         $body = sprintf(
             "%s
 
@@ -78,25 +81,25 @@ class Contact extends BaseController
 %s:
 %s
 ",
-            lang('Site.form.mailIntro'),
-            lang('Site.form.mailName'),
+            $es('mailIntro'),
+            $es('mailName'),
             $name,
-            lang('Site.form.mailEmail'),
+            $es('mailEmail'),
             $data['email'],
-            lang('Site.form.mailPhone'),
+            $es('mailPhone'),
             $data['phone'] ?: '-',
-            lang('Site.form.mailLanguage'),
-            lang('Site.form.mailLangName'),
-            lang('Site.form.mailPrivacy'),
-            lang('Site.form.mailYes'),
-            lang('Site.form.mailMessage'),
+            $es('mailLanguage'),
+            $es(current_locale() === 'en' ? 'mailLangEn' : 'mailLangEs'),
+            $es('mailPrivacy'),
+            $es('mailYes'),
+            $es('mailMessage'),
             $data['message'],
         );
 
         $email = service('email');
         $email->setTo(config('Clinic')->email);
         $email->setReplyTo($data['email'], $name);
-        $email->setSubject(lang('Site.form.mailSubject', [$name]));
+        $email->setSubject($es('mailSubject', [$name]));
         $email->setMessage($body);
 
         if (! $email->send(false)) {

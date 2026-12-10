@@ -83,14 +83,15 @@ return [
         'consentError' => 'Debe aceptar el Aviso de Privacidad para enviar su solicitud.',
         'requiredHint' => 'Los campos marcados con * son obligatorios.',
         'optional'     => '(opcional)',
-        // Correo que recibe el consultorio (en el idioma del visitante)
+        // Correo que recibe el consultorio (siempre en español)
         'mailSubject'  => 'Solicitud de cita - {0}',
         'mailIntro'    => 'Nueva solicitud de cita desde el sitio web',
         'mailName'     => 'Nombre',
         'mailEmail'    => 'Correo',
         'mailPhone'    => 'Teléfono',
         'mailLanguage' => 'Idioma',
-        'mailLangName' => 'Español',
+        'mailLangEs'   => 'Español',
+        'mailLangEn'   => 'Inglés',
         'mailPrivacy'  => 'Aviso de Privacidad aceptado',
         'mailYes'      => 'sí',
         'mailMessage'  => 'Mensaje',
