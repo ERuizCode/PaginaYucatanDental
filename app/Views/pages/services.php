@@ -28,22 +28,6 @@
     </div>
 </section>
 
-<section class="section section--tight">
-    <div class="container">
-        <header class="section-title section-title--center">
-            <h2><?= esc(lang('Pages.services.techTitle')) ?></h2>
-        </header>
-        <div class="tech-grid">
-            <?php foreach (lang('Pages.services.tech') as [$file, $caption, $alt]): ?>
-                <figure class="tech">
-                    <img src="<?= asset('assets/img/' . $file . '-900.webp') ?>" srcset="<?= esc(asset('assets/img/' . $file . '-600.webp'), 'attr') ?> 600w, <?= esc(asset('assets/img/' . $file . '-900.webp'), 'attr') ?> 900w" sizes="(max-width: 600px) 100vw, (max-width: 1200px) 45vw, 540px" alt="<?= esc($alt, 'attr') ?>" width="900" height="675" loading="lazy" decoding="async">
-                    <figcaption><?= esc($caption) ?></figcaption>
-                </figure>
-            <?php endforeach ?>
-        </div>
-    </div>
-</section>
-
 <section class="section section--soft">
     <div class="container">
         <header class="section-title section-title--center">
@@ -87,6 +71,22 @@
             '<a href="' . page_url('faq-page') . '">' . esc(lang('Pages.services.crossFaq')) . '</a>',
             '<a href="' . page_url('dental-tourist') . '">' . esc(lang('Pages.services.crossTourist')) . '</a>',
         ]) ?></p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <header class="section-title section-title--center">
+            <h2><?= esc(lang('Pages.services.techTitle')) ?></h2>
+        </header>
+        <div class="tech-grid">
+            <?php foreach (lang('Pages.services.tech') as [$file, $caption, $alt]): ?>
+                <figure class="tech">
+                    <img src="<?= asset('assets/img/' . $file . '-900.webp') ?>" srcset="<?= esc(asset('assets/img/' . $file . '-600.webp'), 'attr') ?> 600w, <?= esc(asset('assets/img/' . $file . '-900.webp'), 'attr') ?> 900w" sizes="(max-width: 600px) 100vw, (max-width: 1200px) 45vw, 540px" alt="<?= esc($alt, 'attr') ?>" width="900" height="675" loading="lazy" decoding="async">
+                    <figcaption><?= esc($caption) ?></figcaption>
+                </figure>
+            <?php endforeach ?>
+        </div>
     </div>
 </section>
 
