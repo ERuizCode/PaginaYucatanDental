@@ -126,6 +126,23 @@
         });
     });
 
+    // Mapa de la página de Ubicación: Google Maps solo se carga cuando la persona lo pide.
+    document.querySelectorAll('[data-map-embed]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+            // Ctrl/Cmd/Shift + clic o clic central: abrir Google Maps como enlace normal.
+            if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            event.preventDefault();
+            const map = link.closest('[data-map]');
+            const frame = document.createElement('iframe');
+            frame.src = link.dataset.mapEmbed;
+            frame.title = link.dataset.mapTitle;
+            frame.referrerPolicy = 'no-referrer-when-downgrade';
+            map.classList.add('is-loaded');
+            map.replaceChildren(frame);
+            frame.focus();
+        });
+    });
+
     document.querySelectorAll('[data-slider]').forEach((slider) => {
         const track = slider.querySelector('[data-slider-track]');
         // Si todo cabe a la vista no hay nada que recorrer: se ocultan flechas y pausa, y no avanza solo.

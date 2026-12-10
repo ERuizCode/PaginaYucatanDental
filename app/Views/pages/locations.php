@@ -4,6 +4,8 @@
  */
 $clinic  = config('Clinic');
 $address = $clinic->street . ', ' . $clinic->postalCode . ' ' . $clinic->city . ', ' . $clinic->region;
+// Ruta en Google Maps hasta el consultorio (en el celular abre la app de Maps).
+$directions = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($clinic->name . ', ' . $address);
 ?>
 <?= $this->extend('layouts/main') ?>
 
@@ -12,10 +14,14 @@ $address = $clinic->street . ', ' . $clinic->postalCode . ' ' . $clinic->city . 
 
 <?= $this->section('content') ?>
 
-<h1 class="sr-only"><?= esc(lang('Site.menu.locations')) ?></h1>
-
-<section class="map">
-    <iframe src="<?= esc($clinic->mapEmbed, 'attr') ?>" title="<?= esc(lang('Pages.locations.map') . ': ' . $address, 'attr') ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<!-- El mapa de Google solo se carga si la persona lo pide (main.js); antes no se conecta nada con Google.
+     Sin JavaScript, el botón abre la ficha del consultorio en Google Maps. -->
+<section class="map" data-map aria-label="<?= esc(lang('Pages.locations.map'), 'attr') ?>">
+    <img class="map__preview" src="<?= asset('assets/img/location-yucatan-dental.webp') ?>" alt="" width="560" height="330">
+    <div class="map__overlay">
+        <a class="btn" href="<?= esc($clinic->googleReviewsUrl, 'attr') ?>" target="_blank" rel="noopener noreferrer" data-map-embed="<?= esc($clinic->mapEmbed, 'attr') ?>" data-map-title="<?= esc(lang('Pages.locations.map') . ': ' . $address, 'attr') ?>"><?= esc(lang('Pages.locations.showMap')) ?></a>
+        <p class="map__note"><?= esc(lang('Pages.locations.mapNote')) ?></p>
+    </div>
 </section>
 
 <section class="section">
@@ -36,7 +42,8 @@ $address = $clinic->street . ', ' . $clinic->postalCode . ' ' . $clinic->city . 
         </div>
         <div>
             <header class="section-title">
-                <h2><?= esc(lang('Pages.locations.heading')) ?></h2>
+                <span class="eyebrow"><?= esc(lang('Site.menu.locations')) ?></span>
+                <h1 class="h2"><?= esc(lang('Pages.locations.heading')) ?></h1>
                 <p><?= esc(lang('Pages.locations.text')) ?></p>
             </header>
             <h3 class="h5"><?= esc(lang('Pages.locations.downtown')) ?></h3>
@@ -54,6 +61,15 @@ $address = $clinic->street . ', ' . $clinic->postalCode . ' ' . $clinic->city . 
                     <?= esc($address) ?>
                 </li>
             </ul>
+
+            <div class="btn-row">
+                <a class="btn" href="<?= esc($directions, 'attr') ?>" target="_blank" rel="noopener noreferrer"><?= esc(lang('Pages.locations.directions')) ?></a>
+                <a class="btn btn--wa" href="<?= esc(whatsapp_url(), 'attr') ?>" target="_blank" rel="noopener noreferrer"><?= view('partials/icon-whatsapp') ?><?= esc(lang('Site.cta.whatsapp')) ?></a>
+                <a class="btn btn--outline" href="<?= esc($clinic->googleReviewsUrl, 'attr') ?>" target="_blank" rel="noopener noreferrer"><?= esc(lang('Pages.locations.openMaps')) ?></a>
+            </div>
+
+            <h3 class="h5"><?= esc(lang('Site.footer.hours')) ?></h3>
+            <?= view('partials/hours', ['class' => 'hours--light']) ?>
         </div>
     </div>
 </section>

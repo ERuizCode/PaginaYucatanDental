@@ -15,14 +15,7 @@
 
         <div>
             <h2 class="h5"><?= lang('Site.footer.hours') ?></h2>
-            <dl class="hours">
-                <?php foreach ($clinic->hours as $day => $time): ?>
-                    <div>
-                        <dt><?= esc(lang('Site.days.' . $day)) ?></dt>
-                        <dd><?= $time === null ? lang('Site.days.closed') : esc($time[0] . ' - ' . $time[1]) ?></dd>
-                    </div>
-                <?php endforeach ?>
-            </dl>
+            <?= view('partials/hours', ['class' => '']) ?>
         </div>
 
         <div>

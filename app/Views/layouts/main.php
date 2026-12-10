@@ -54,6 +54,7 @@ $dentist = [
         'addressCountry'  => $clinic->country,
     ],
     'openingHoursSpecification' => $openingHours,
+    'hasMap'                    => $clinic->googleReviewsUrl,
     'availableLanguage'         => ['English', 'Spanish'],
     'sameAs'                    => [$clinic->facebook, $clinic->videoUrl],
 ];
