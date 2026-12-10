@@ -97,6 +97,35 @@ $clinic = config('Clinic');
     </div>
 </section>
 
+<section class="section section--soft">
+    <div class="container results">
+        <header class="section-title section-title--center">
+            <h2><?= esc(lang('Pages.home.resultsTitle')) ?></h2>
+            <p><?= esc(lang('Pages.home.resultsText')) ?></p>
+        </header>
+        <?php $results = lang('Pages.home.results'); ?>
+        <!-- Misma galería que Ubicación: sin avance automático. -->
+        <div class="slider slider--gallery" data-slider>
+            <button class="slider__btn slider__btn--prev" type="button" data-slider-prev aria-label="<?= esc(lang('Pages.home.resultsPrev'), 'attr') ?>">‹</button>
+            <div class="slider__track" data-slider-track tabindex="0" role="region" aria-label="<?= esc(lang('Pages.home.resultsGallery'), 'attr') ?>">
+                <?php foreach ($results as $i => [$file, $width, $height, $caption, $alt]): ?>
+                    <?php $small = asset('assets/img/' . $file . '-800.webp'); $large = asset('assets/img/' . $file . '-1200.webp'); ?>
+                    <figure class="photo photo--result">
+                        <div class="photo__media">
+                            <img src="<?= esc($large, 'attr') ?>" srcset="<?= esc($small, 'attr') ?> 800w, <?= esc($large, 'attr') ?> 1200w" sizes="(max-width: 1000px) 100vw, 960px" alt="<?= esc($alt, 'attr') ?>" width="<?= $width ?>" height="<?= $height ?>" loading="lazy" decoding="async">
+                            <span class="photo__tag photo__tag--before" aria-hidden="true"><?= esc(lang('Pages.home.before')) ?></span>
+                            <span class="photo__tag photo__tag--after" aria-hidden="true"><?= esc(lang('Pages.home.after')) ?></span>
+                        </div>
+                        <figcaption><span class="photo__count"><?= esc(lang('Pages.home.resultsOf', [$i + 1, count($results)])) ?></span><?= esc($caption) ?></figcaption>
+                    </figure>
+                <?php endforeach ?>
+            </div>
+            <button class="slider__btn slider__btn--next" type="button" data-slider-next aria-label="<?= esc(lang('Pages.home.resultsNext'), 'attr') ?>">›</button>
+        </div>
+        <p class="results__note"><?= esc(lang('Pages.home.resultsNote')) ?></p>
+    </div>
+</section>
+
 <?= $this->include('partials/cta') ?>
 
 <section class="ask ask--simple">
