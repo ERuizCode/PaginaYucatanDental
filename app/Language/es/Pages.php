@@ -45,7 +45,7 @@ return [
         'resultsOf'   => '{0} de {1}',
         'before'      => 'Antes',
         'after'       => 'Después',
-        'resultsNote' => 'Fotos publicadas con autorización de nuestros pacientes. Los resultados varían en cada caso.',
+        'resultsNote' => 'Los resultados varían en cada caso.',
         'results'     => [
             ['resultado-1', 1200, 400, 'Resultado de tratamiento en Yucatan Dental', 'Antes y después: sonrisa con dientes desparejos y desgastados, y la misma sonrisa con dientes blancos y alineados'],
             ['resultado-2', 1200, 400, 'Resultado de tratamiento en Yucatan Dental', 'Antes y después: sonrisa con dientes amarillentos y desparejos, y la misma sonrisa con dientes muy blancos y uniformes'],

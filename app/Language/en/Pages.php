@@ -46,7 +46,7 @@ return [
         'resultsOf'   => '{0} of {1}',
         'before'      => 'Before',
         'after'       => 'After',
-        'resultsNote' => 'Photos published with our patients\' permission. Results vary from case to case.',
+        'resultsNote' => 'Results vary from case to case.',
         'results'     => [
             ['resultado-1', 1200, 400, 'Treatment result at Yucatan Dental', 'Before and after: a smile with uneven, worn teeth, and the same smile with white, aligned teeth'],
             ['resultado-2', 1200, 400, 'Treatment result at Yucatan Dental', 'Before and after: a smile with yellowish, uneven teeth, and the same smile with very white, even teeth'],
