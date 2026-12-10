@@ -6,7 +6,7 @@
  */
 $translated = lang('Site.testimonials.translated');
 ?>
-<div class="slider" data-slider>
+<div class="slider" data-slider data-slider-interval="5000">
     <button class="slider__btn slider__btn--prev" type="button" data-slider-prev aria-label="<?= esc(lang('Site.testimonials.prev'), 'attr') ?>">‹</button>
     <!-- Región enfocable: con el teclado se puede desplazar con las flechas. -->
     <div class="slider__track" data-slider-track tabindex="0" role="region" aria-label="<?= esc(lang('Site.testimonials.region'), 'attr') ?>">
