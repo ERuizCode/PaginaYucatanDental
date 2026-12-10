@@ -286,7 +286,9 @@ p { margin: 0 0 1em; }
 .slider--gallery .slider__btn--next { right: 12px; }
 
 /* Resultados (antes/después): imagen 3:1 con etiquetas sobre cada mitad */
-.results .slider--gallery { max-width: 960px; margin-inline: auto; }
+.results .slider--gallery { max-width: 960px; margin-inline: auto; container-type: inline-size; }
+/* Flechas al centro de la foto (3:1), aunque abajo esté el botón de pausa */
+.results .slider--gallery .slider__btn { top: calc(100cqw / 6); }
 .photo__media { position: relative; }
 .photo--result img { aspect-ratio: 3 / 1; display: block; }
 .photo__tag {

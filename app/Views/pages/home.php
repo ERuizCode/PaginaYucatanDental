@@ -104,8 +104,8 @@ $clinic = config('Clinic');
             <p><?= esc(lang('Pages.home.resultsText')) ?></p>
         </header>
         <?php $results = lang('Pages.home.results'); ?>
-        <!-- Misma galería que Ubicación: sin avance automático. -->
-        <div class="slider slider--gallery" data-slider>
+        <!-- Misma galería que Ubicación, con avance automático cada 3 s y botón de pausa (WCAG 2.2.2). -->
+        <div class="slider slider--gallery" data-slider data-slider-interval="3000">
             <button class="slider__btn slider__btn--prev" type="button" data-slider-prev aria-label="<?= esc(lang('Pages.home.resultsPrev'), 'attr') ?>">‹</button>
             <div class="slider__track" data-slider-track tabindex="0" role="region" aria-label="<?= esc(lang('Pages.home.resultsGallery'), 'attr') ?>">
                 <?php foreach ($results as $i => [$file, $width, $height, $caption, $alt]): ?>
@@ -121,6 +121,11 @@ $clinic = config('Clinic');
                 <?php endforeach ?>
             </div>
             <button class="slider__btn slider__btn--next" type="button" data-slider-next aria-label="<?= esc(lang('Pages.home.resultsNext'), 'attr') ?>">›</button>
+            <button class="slider__pause" type="button" data-slider-pause hidden aria-pressed="false" data-label-pause="<?= esc(lang('Site.testimonials.pause'), 'attr') ?>" data-label-play="<?= esc(lang('Site.testimonials.play'), 'attr') ?>">
+                <svg viewBox="0 0 24 24" aria-hidden="true" data-icon-pause><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true" data-icon-play hidden><path d="M8 5v14l11-7z"/></svg>
+                <span><?= esc(lang('Site.testimonials.pause')) ?></span>
+            </button>
         </div>
         <p class="results__note"><?= esc(lang('Pages.home.resultsNote')) ?></p>
     </div>

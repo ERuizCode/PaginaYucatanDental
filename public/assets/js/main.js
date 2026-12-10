@@ -189,8 +189,9 @@
         if (!calm && pause) {
             let timer = null;
             let userPaused = false;
+            const every = Number(slider.dataset.sliderInterval) || 7000;
             const stop = () => { clearInterval(timer); timer = null; };
-            const start = () => { stop(); if (!userPaused) timer = setInterval(() => { if (canScroll() && !track.querySelector('.is-expanded')) go(1); }, 7000); };
+            const start = () => { stop(); if (!userPaused) timer = setInterval(() => { if (canScroll() && !track.querySelector('.is-expanded')) go(1); }, every); };
             const setPaused = (paused) => {
                 userPaused = paused;
                 pause.setAttribute('aria-pressed', String(paused));
