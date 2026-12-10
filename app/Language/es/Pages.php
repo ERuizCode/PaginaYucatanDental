@@ -73,8 +73,6 @@ return [
         'title'       => 'Ubicación',
         'description' => 'Yucatan Dental está en el centro de Mérida, Calle 53 #518-B, a una cuadra de la Merida English Library y a cinco de la Plaza Grande.',
         'map'         => 'Mapa',
-        'showMap'     => 'Mostrar el mapa',
-        'mapNote'     => 'El mapa se carga desde Google Maps al presionar el botón.',
         'directions'  => 'Cómo llegar',
         'openMaps'    => 'Ver en Google Maps',
         'gallery'     => 'Fotos del consultorio',

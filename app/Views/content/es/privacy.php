@@ -31,7 +31,7 @@ $clinic = config('Clinic');
 
 <h2>6. Cookies</h2>
 <p>Este sitio solo usa cookies técnicas necesarias para su funcionamiento: una de sesión, una de seguridad del formulario (protección CSRF) y otra que recuerda el idioma que eligió. No usamos cookies de publicidad ni de rastreo.</p>
-<p>El mapa de la página de Ubicación y el video de la portada son servicios de Google (Google Maps y YouTube). Ninguno de los dos se carga hasta que usted lo pide: el mapa, al presionar «Mostrar el mapa», y el video, al presionar reproducir (usa el modo de privacidad mejorada de YouTube). Al usarlos, Google puede guardar datos conforme a su propia política de privacidad.</p>
+<p>El mapa de la página de Ubicación y el video de la portada son servicios de Google (Google Maps y YouTube). El video solo se carga si usted presiona reproducir y usa el modo de privacidad mejorada de YouTube. Al usarlos, Google puede guardar datos conforme a su propia política de privacidad.</p>
 
 <h2>7. Cambios a este aviso</h2>
 <p>Cualquier cambio a este Aviso de Privacidad se publicará en esta misma página.</p>

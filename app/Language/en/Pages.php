@@ -74,8 +74,6 @@ return [
         'title'       => 'Our Locations',
         'description' => 'Yucatan Dental is in downtown Mérida, Calle 53 #518-B, one block east of the Merida English Library and five blocks from the Plaza Grande.',
         'map'         => 'Map',
-        'showMap'     => 'Show the map',
-        'mapNote'     => 'The map loads from Google Maps when you press the button.',
         'directions'  => 'Get directions',
         'openMaps'    => 'View on Google Maps',
         'gallery'     => 'Photos of the office',

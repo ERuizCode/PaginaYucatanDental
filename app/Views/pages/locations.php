@@ -14,14 +14,8 @@ $directions = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlenco
 
 <?= $this->section('content') ?>
 
-<!-- El mapa de Google solo se carga si la persona lo pide (main.js); antes no se conecta nada con Google.
-     Sin JavaScript, el botón abre la ficha del consultorio en Google Maps. -->
-<section class="map" data-map aria-label="<?= esc(lang('Pages.locations.map'), 'attr') ?>">
-    <img class="map__preview" src="<?= asset('assets/img/location-yucatan-dental.webp') ?>" alt="" width="560" height="330">
-    <div class="map__overlay">
-        <a class="btn" href="<?= esc($clinic->googleReviewsUrl, 'attr') ?>" target="_blank" rel="noopener noreferrer" data-map-embed="<?= esc($clinic->mapEmbed, 'attr') ?>" data-map-title="<?= esc(lang('Pages.locations.map') . ': ' . $address, 'attr') ?>"><?= esc(lang('Pages.locations.showMap')) ?></a>
-        <p class="map__note"><?= esc(lang('Pages.locations.mapNote')) ?></p>
-    </div>
+<section class="map">
+    <iframe src="<?= esc($clinic->mapEmbed, 'attr') ?>" title="<?= esc(lang('Pages.locations.map') . ': ' . $address, 'attr') ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </section>
 
 <section class="section">
